@@ -615,6 +615,7 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
     </author>
     <date year="2025"></date>
   </front>
+  <refcontent>Reached consensus at APNIC 60 (11 September 2025); Executive Council endorsed 4 December 2025; technical implementation complete as of 11 February 2026, pending CPS/RPKI ToC documentation updates</refcontent>
 </reference>
 <reference anchor="CURE-NDSS24" target="https://dx.doi.org/10.14722/ndss.2024.241093">
   <front>
@@ -663,6 +664,7 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
     </author>
     <date year="2025"></date>
   </front>
+  <refcontent>Accepted 15 October 2025; published as RIPE Document ripe-847</refcontent>
 </reference>
 <reference anchor="RP-CURE" target="https://github.com/rp-cure/rp-cure">
   <front>
