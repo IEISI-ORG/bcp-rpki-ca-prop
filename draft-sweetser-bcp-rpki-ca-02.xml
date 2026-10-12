@@ -80,7 +80,7 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 <section anchor="operational-requirements-for-delegated-cas"><name>Operational Requirements for Delegated CAs</name>
 
 <section anchor="availability-and-reliability-standards"><name>Availability and Reliability Standards</name>
-<t>Delegated CA operators <bcp14>MUST</bcp14> implement robust infrastructure to ensure reliable service delivery. <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref> calls for the publication engine itself to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.</t>
+<t>A delegated CA's objects are usable only while relying parties can fetch them. <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref> calls for the publication engine itself to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.</t>
 
 <section anchor="availability-requirements"><name>Availability Requirements</name>
 
@@ -88,7 +88,7 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 <li>CA operators <bcp14>SHOULD</bcp14> maintain high availability (for example, greater than 99.5%) for all publication points over any 30-day period; specific availability targets and their enforcement are a registry-operator policy decision.</li>
 <li>CA operators <bcp14>SHOULD</bcp14> implement redundant publication infrastructure with automatic failover capabilities; the appropriate degree of redundancy depends on operator scale and is a registry-operator policy decision rather than a global mandate.</li>
 <li>CA operators <bcp14>SHOULD</bcp14> provide multiple publication endpoints with geographic diversity to minimize single points of failure, where operator scale and resources make this practical.</li>
-<li>CA operators <bcp14>MUST</bcp14> implement comprehensive monitoring with automated alerting for all critical infrastructure components.</li>
+<li>CA operators <bcp14>MUST</bcp14> monitor every publication point they operate, over both rsync and RRDP, and <bcp14>MUST</bcp14> raise an automated alert when any of them fails; <xref target="ca-operator-self-monitoring"></xref> specifies the metrics and alert conditions.</li>
 </ul>
 </section>
 
@@ -208,7 +208,7 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 </section>
 
 <section anchor="performance-issues"><name>Performance Issues</name>
-<t>CA operators <bcp14>MUST</bcp14> ensure their infrastructure provides adequate performance for the global validator ecosystem. <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref> calls for the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.</t>
+<t>A slow publication point delays every relying party that fetches from it, and timeouts can cause relying parties to fall back to stale cached data. <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref> calls for the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.</t>
 
 <section anchor="performance-standards"><name>Performance Standards</name>
 
@@ -223,11 +223,11 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 <section anchor="monitoring-and-remediation"><name>Monitoring and Remediation</name>
 
 <ul>
-<li><t>CA operators <bcp14>MUST</bcp14> monitor response times and error rates continuously; round-trip tracking of expected versus observed re-issued objects, as described in <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref>, is a <bcp14>RECOMMENDED</bcp14> technique.</t>
+<li><t>CA operators <bcp14>MUST</bcp14> measure the response time and error rate of each publication point at least once per hour, the refresh interval commonly used by relying parties, and <bcp14>SHOULD</bcp14> measure at least every 15 minutes so that flapping shorter than one hour (see <xref target="flapping-ca-detection-and-mitigation"></xref>) is detectable. Round-trip tracking of expected versus observed re-issued objects, as described in <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref>, is a <bcp14>RECOMMENDED</bcp14> technique.</t>
 </li>
 <li><t>CA operators <bcp14>SHOULD</bcp14> implement automated alerting for performance degradation.</t>
 </li>
-<li><t>CA operators <bcp14>MUST</bcp14> have procedures for rapid response to performance issues.</t>
+<li><t>CA operators <bcp14>MUST</bcp14> maintain a documented procedure for responding to performance alerts that names an on-call contact and a target time to begin remediation. A target of one hour is <bcp14>RECOMMENDED</bcp14>, matching the hot-standby takeover time in <xref target="availability-and-reliability-standards"></xref>.</t>
 </li>
 </ul>
 </section>

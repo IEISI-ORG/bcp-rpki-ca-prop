@@ -1632,7 +1632,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
         <h3 id="name-availability-and-reliabilit">
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-availability-and-reliabilit" class="section-name selfRef">Availability and Reliability Standards</a>
         </h3>
-<p id="section-4.1-1">Delegated CA operators <span class="bcp14">MUST</span> implement robust infrastructure to ensure reliable service delivery. <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> establishes that the publication engine itself <span class="bcp14">MUST</span> be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-1">A delegated CA's objects are usable only while relying parties can fetch them. <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> calls for the publication engine itself to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
 <div id="availability-requirements">
 <section id="section-4.1.1">
           <h4 id="name-availability-requirements">
@@ -1645,7 +1645,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 </li>
             <li class="compact" id="section-4.1.1-1.3">CA operators <span class="bcp14">SHOULD</span> provide multiple publication endpoints with geographic diversity to minimize single points of failure, where operator scale and resources make this practical.<a href="#section-4.1.1-1.3" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-4.1.1-1.4">CA operators <span class="bcp14">MUST</span> implement comprehensive monitoring with automated alerting for all critical infrastructure components.<a href="#section-4.1.1-1.4" class="pilcrow">¶</a>
+            <li class="compact" id="section-4.1.1-1.4">CA operators <span class="bcp14">MUST</span> monitor every publication point they operate, over both rsync and RRDP, and <span class="bcp14">MUST</span> raise an automated alert when any of them fails; <a href="#ca-operator-self-monitoring" class="auto internal xref">Section 6.2</a> specifies the metrics and alert conditions.<a href="#section-4.1.1-1.4" class="pilcrow">¶</a>
 </li>
           </ul>
 </section>
@@ -1850,7 +1850,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
         <h3 id="name-performance-issues">
 <a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-performance-issues" class="section-name selfRef">Performance Issues</a>
         </h3>
-<p id="section-5.3-1">CA operators <span class="bcp14">MUST</span> ensure their infrastructure provides adequate performance for the global validator ecosystem. <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> requires the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.3-1">A slow publication point delays every relying party that fetches from it, and timeouts can cause relying parties to fall back to stale cached data. <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> calls for the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
 <div id="performance-standards">
 <section id="section-5.3.1">
           <h4 id="name-performance-standards">
@@ -1875,13 +1875,13 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
           </h4>
 <ul class="normal">
 <li class="normal" id="section-5.3.2-1.1">
-              <p id="section-5.3.2-1.1.1">CA operators <span class="bcp14">MUST</span> monitor response times and error rates continuously; round-trip tracking of expected versus observed re-issued objects, as described in <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>, is a <span class="bcp14">RECOMMENDED</span> technique.<a href="#section-5.3.2-1.1.1" class="pilcrow">¶</a></p>
+              <p id="section-5.3.2-1.1.1">CA operators <span class="bcp14">MUST</span> measure the response time and error rate of each publication point at least once per hour, the refresh interval commonly used by relying parties, and <span class="bcp14">SHOULD</span> measure at least every 15 minutes so that flapping shorter than one hour (see <a href="#flapping-ca-detection-and-mitigation" class="auto internal xref">Section 5.1</a>) is detectable. Round-trip tracking of expected versus observed re-issued objects, as described in <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>, is a <span class="bcp14">RECOMMENDED</span> technique.<a href="#section-5.3.2-1.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-5.3.2-1.2">
               <p id="section-5.3.2-1.2.1">CA operators <span class="bcp14">SHOULD</span> implement automated alerting for performance degradation.<a href="#section-5.3.2-1.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-5.3.2-1.3">
-              <p id="section-5.3.2-1.3.1">CA operators <span class="bcp14">MUST</span> have procedures for rapid response to performance issues.<a href="#section-5.3.2-1.3.1" class="pilcrow">¶</a></p>
+              <p id="section-5.3.2-1.3.1">CA operators <span class="bcp14">MUST</span> maintain a documented procedure for responding to performance alerts that names an on-call contact and a target time to begin remediation. A target of one hour is <span class="bcp14">RECOMMENDED</span>, matching the hot-standby takeover time in <a href="#availability-and-reliability-standards" class="auto internal xref">Section 4.1</a>.<a href="#section-5.3.2-1.3.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -2462,6 +2462,8 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 </li>
         <li class="compact" id="section-11-5.4">The health indicators in <a href="#core-health-indicators" class="auto internal xref">Section 6.1</a> are, by design, externally observable, which also makes them externally influenceable: an adversary able to selectively degrade a specific validator's or vantage point's connectivity to a legitimate CA's repository could manufacture a false flapping or dead-CA signal. Registry operators <span class="bcp14">SHOULD</span> corroborate signals from multiple independent vantage points before acting on them, particularly before revocation.<a href="#section-11-5.4" class="pilcrow">¶</a>
 </li>
+        <li class="compact" id="section-11-5.5">Fronting a publication point with a CDN (see <a href="#availability-and-reliability-standards" class="auto internal xref">Section 4.1</a>) places a third party between the CA and relying parties. The CDN cannot alter signed RPKI objects undetected, but RRDP notification files are unsigned, so a misconfigured or compromised CDN can serve stale or incomplete repository state, delaying the visibility of revocations and new objects until the affected manifests and CRLs pass their next update times. The CDN also observes relying-party fetch patterns and timing. CA operators using a CDN <span class="bcp14">SHOULD</span> keep the cache lifetime of RRDP notification files short relative to their manifest update interval, and <span class="bcp14">SHOULD</span> treat the CDN operator's request logs as a disclosure of relying-party information when choosing a provider.<a href="#section-11-5.5" class="pilcrow">¶</a>
+</li>
       </ul>
 <p id="section-11-6">Privacy Considerations<a href="#section-11-6" class="pilcrow">¶</a></p>
 <ul class="compact">
@@ -2507,7 +2509,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 <dl class="references">
 <dt id="APNIC-PROP166">[APNIC-PROP166]</dt>
       <dd>
-<span class="refAuthor">APNIC</span>, <span class="refTitle">"prop-166: Revocation of Persistently Non-functional RPKI Certification Authorities"</span>, <time datetime="2025" class="refDate">2025</time>, <span>&lt;<a href="https://www.apnic.net/community/policy/proposals/prop-166/">https://www.apnic.net/community/policy/proposals/prop-166/</a>&gt;</span>. </dd>
+<span class="refAuthor">APNIC</span>, <span class="refTitle">"prop-166: Revocation of Persistently Non-functional RPKI Certification Authorities"</span>, <span class="refContent">Reached consensus at APNIC 60 (11 September 2025); Executive Council endorsed 4 December 2025; technical implementation complete as of 11 February 2026, pending CPS/RPKI ToC documentation updates</span>, <time datetime="2025" class="refDate">2025</time>, <span>&lt;<a href="https://www.apnic.net/community/policy/proposals/prop-166/">https://www.apnic.net/community/policy/proposals/prop-166/</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="CURE-NDSS24">[CURE-NDSS24]</dt>
       <dd>
@@ -2523,7 +2525,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 <dd class="break"></dd>
 <dt id="I-D.ietf-sidrops-publication-server-bcp">[I-D.ietf-sidrops-publication-server-bcp]</dt>
       <dd>
-<span class="refAuthor">Bruijnzeels, T.</span>, <span class="refAuthor">de Kock, T.</span>, <span class="refAuthor">Hill, F.</span>, <span class="refAuthor">Harrison, T.</span>, and <span class="refAuthor">J. Snijders</span>, <span class="refTitle">"Best Practices for Operating Resource Public Key Infrastructure (RPKI) Publication Services"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-sidrops-publication-server-bcp-10</span>, <time datetime="2026-08-27" class="refDate">27 August 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-publication-server-bcp-10">https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-publication-server-bcp-10</a>&gt;</span>. </dd>
+<span class="refAuthor">Bruijnzeels, T.</span>, <span class="refAuthor">de Kock, T.</span>, <span class="refAuthor">Hill, F.</span>, <span class="refAuthor">Harrison, T.</span>, and <span class="refAuthor">J. Snijders</span>, <span class="refTitle">"Best Practices for Operating Resource Public Key Infrastructure (RPKI) Publication Services"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-sidrops-publication-server-bcp-11</span>, <time datetime="2026-09-15" class="refDate">15 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-publication-server-bcp-11">https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-publication-server-bcp-11</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-sidrops-rpki-ccr">[I-D.ietf-sidrops-rpki-ccr]</dt>
       <dd>
@@ -2583,7 +2585,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 <dd class="break"></dd>
 <dt id="RIPE-2025-02">[RIPE-2025-02]</dt>
       <dd>
-<span class="refAuthor">RIPE NCC</span>, <span class="refTitle">"2025-02: Revocation of Persistently Non-functional Delegated RPKI CAs"</span>, <time datetime="2025" class="refDate">2025</time>, <span>&lt;<a href="https://www.ripe.net/community/policies/proposals/2025-02/">https://www.ripe.net/community/policies/proposals/2025-02/</a>&gt;</span>. </dd>
+<span class="refAuthor">RIPE NCC</span>, <span class="refTitle">"2025-02: Revocation of Persistently Non-functional Delegated RPKI CAs"</span>, <span class="refContent">Accepted 15 October 2025; published as RIPE Document ripe-847</span>, <time datetime="2025" class="refDate">2025</time>, <span>&lt;<a href="https://www.ripe.net/community/policies/proposals/2025-02/">https://www.ripe.net/community/policies/proposals/2025-02/</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RP-CURE">[RP-CURE]</dt>
     <dd>

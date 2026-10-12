@@ -114,14 +114,14 @@ Inconsistent Policies: Conflicting or rapidly changing ROA/ASPA publications tha
 
 ##  Availability and Reliability Standards
 
-Delegated CA operators **MUST** implement robust infrastructure to ensure reliable service delivery. [@I-D.ietf-sidrops-publication-server-bcp] calls for the publication engine itself to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.
+A delegated CA's objects are usable only while relying parties can fetch them. [@I-D.ietf-sidrops-publication-server-bcp] calls for the publication engine itself to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.
 
 ### Availability Requirements
 
    - CA operators **SHOULD** maintain high availability (for example, greater than 99.5%) for all publication points over any 30-day period; specific availability targets and their enforcement are a registry-operator policy decision.
    - CA operators **SHOULD** implement redundant publication infrastructure with automatic failover capabilities; the appropriate degree of redundancy depends on operator scale and is a registry-operator policy decision rather than a global mandate.
    - CA operators **SHOULD** provide multiple publication endpoints with geographic diversity to minimize single points of failure, where operator scale and resources make this practical.
-   - CA operators **MUST** implement comprehensive monitoring with automated alerting for all critical infrastructure components.
+   - CA operators **MUST** monitor every publication point they operate, over both rsync and RRDP, and **MUST** raise an automated alert when any of them fails; (#ca-operator-self-monitoring) specifies the metrics and alert conditions.
 
 ### Infrastructure Requirements
 
@@ -216,7 +216,7 @@ A CA **SHOULD** be considered persistently non-functional if:
 
 ## Performance Issues
 
-CA operators **MUST** ensure their infrastructure provides adequate performance for the global validator ecosystem. [@I-D.ietf-sidrops-publication-server-bcp] calls for the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.
+A slow publication point delays every relying party that fetches from it, and timeouts can cause relying parties to fall back to stale cached data. [@I-D.ietf-sidrops-publication-server-bcp] calls for the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.
 
 ### Performance Standards
 
@@ -227,11 +227,11 @@ CA operators **MUST** ensure their infrastructure provides adequate performance 
 
 ### Monitoring and Remediation
 
-   - CA operators **MUST** monitor response times and error rates continuously; round-trip tracking of expected versus observed re-issued objects, as described in [@I-D.ietf-sidrops-publication-server-bcp], is a **RECOMMENDED** technique.
+   - CA operators **MUST** measure the response time and error rate of each publication point at least once per hour, the refresh interval commonly used by relying parties, and **SHOULD** measure at least every 15 minutes so that flapping shorter than one hour (see (#flapping-ca-detection-and-mitigation)) is detectable. Round-trip tracking of expected versus observed re-issued objects, as described in [@I-D.ietf-sidrops-publication-server-bcp], is a **RECOMMENDED** technique.
 
    - CA operators **SHOULD** implement automated alerting for performance degradation.
 
-   - CA operators **MUST** have procedures for rapid response to performance issues.
+   - CA operators **MUST** maintain a documented procedure for responding to performance alerts that names an on-call contact and a target time to begin remediation. A target of one hour is **RECOMMENDED**, matching the hot-standby takeover time in (#availability-and-reliability-standards).
 
 # Monitoring and Alerting Framework
 
