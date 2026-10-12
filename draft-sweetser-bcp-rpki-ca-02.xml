@@ -80,7 +80,7 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 <section anchor="operational-requirements-for-delegated-cas"><name>Operational Requirements for Delegated CAs</name>
 
 <section anchor="availability-and-reliability-standards"><name>Availability and Reliability Standards</name>
-<t>Delegated CA operators <bcp14>MUST</bcp14> implement robust infrastructure to ensure reliable service delivery. <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref> establishes that the publication engine itself <bcp14>MUST</bcp14> be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.</t>
+<t>Delegated CA operators <bcp14>MUST</bcp14> implement robust infrastructure to ensure reliable service delivery. <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref> calls for the publication engine itself to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.</t>
 
 <section anchor="availability-requirements"><name>Availability Requirements</name>
 
@@ -208,7 +208,7 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 </section>
 
 <section anchor="performance-issues"><name>Performance Issues</name>
-<t>CA operators <bcp14>MUST</bcp14> ensure their infrastructure provides adequate performance for the global validator ecosystem. <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref> requires the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.</t>
+<t>CA operators <bcp14>MUST</bcp14> ensure their infrastructure provides adequate performance for the global validator ecosystem. <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref> calls for the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.</t>
 
 <section anchor="performance-standards"><name>Performance Standards</name>
 
@@ -581,6 +581,7 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 <li>Monitoring systems <bcp14>MUST</bcp14> be protected against false reporting or manipulation.</li>
 <li>Community reporting mechanisms <bcp14>MUST</bcp14> prevent abuse while encouraging legitimate feedback.</li>
 <li>The health indicators in <xref target="core-health-indicators"></xref> are, by design, externally observable, which also makes them externally influenceable: an adversary able to selectively degrade a specific validator's or vantage point's connectivity to a legitimate CA's repository could manufacture a false flapping or dead-CA signal. Registry operators <bcp14>SHOULD</bcp14> corroborate signals from multiple independent vantage points before acting on them, particularly before revocation.</li>
+<li>Fronting a publication point with a CDN (see <xref target="availability-and-reliability-standards"></xref>) places a third party between the CA and relying parties. The CDN cannot alter signed RPKI objects undetected, but RRDP notification files are unsigned, so a misconfigured or compromised CDN can serve stale or incomplete repository state, delaying the visibility of revocations and new objects until the affected manifests and CRLs pass their next update times. The CDN also observes relying-party fetch patterns and timing. CA operators using a CDN <bcp14>SHOULD</bcp14> keep the cache lifetime of RRDP notification files short relative to their manifest update interval, and <bcp14>SHOULD</bcp14> treat the CDN operator's request logs as a disclosure of relying-party information when choosing a provider.</li>
 </ul>
 <t>Privacy Considerations</t>
 

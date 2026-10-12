@@ -114,7 +114,7 @@ Inconsistent Policies: Conflicting or rapidly changing ROA/ASPA publications tha
 
 ##  Availability and Reliability Standards
 
-Delegated CA operators **MUST** implement robust infrastructure to ensure reliable service delivery. [@I-D.ietf-sidrops-publication-server-bcp] establishes that the publication engine itself **MUST** be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.
+Delegated CA operators **MUST** implement robust infrastructure to ensure reliable service delivery. [@I-D.ietf-sidrops-publication-server-bcp] calls for the publication engine itself to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.
 
 ### Availability Requirements
 
@@ -216,7 +216,7 @@ A CA **SHOULD** be considered persistently non-functional if:
 
 ## Performance Issues
 
-CA operators **MUST** ensure their infrastructure provides adequate performance for the global validator ecosystem. [@I-D.ietf-sidrops-publication-server-bcp] requires the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.
+CA operators **MUST** ensure their infrastructure provides adequate performance for the global validator ecosystem. [@I-D.ietf-sidrops-publication-server-bcp] calls for the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.
 
 ### Performance Standards
 
@@ -521,6 +521,7 @@ Ecosystem Security
    - Monitoring systems **MUST** be protected against false reporting or manipulation.
    - Community reporting mechanisms **MUST** prevent abuse while encouraging legitimate feedback.
    - The health indicators in (#core-health-indicators) are, by design, externally observable, which also makes them externally influenceable: an adversary able to selectively degrade a specific validator's or vantage point's connectivity to a legitimate CA's repository could manufacture a false flapping or dead-CA signal. Registry operators **SHOULD** corroborate signals from multiple independent vantage points before acting on them, particularly before revocation.
+   - Fronting a publication point with a CDN (see (#availability-and-reliability-standards)) places a third party between the CA and relying parties. The CDN cannot alter signed RPKI objects undetected, but RRDP notification files are unsigned, so a misconfigured or compromised CDN can serve stale or incomplete repository state, delaying the visibility of revocations and new objects until the affected manifests and CRLs pass their next update times. The CDN also observes relying-party fetch patterns and timing. CA operators using a CDN **SHOULD** keep the cache lifetime of RRDP notification files short relative to their manifest update interval, and **SHOULD** treat the CDN operator's request logs as a disclosure of relying-party information when choosing a provider.
 
 Privacy Considerations
 
@@ -545,6 +546,7 @@ Risk Management
         </author>
         <date year='2025'/>
     </front>
+    <refcontent>Reached consensus at APNIC 60 (11 September 2025); Executive Council endorsed 4 December 2025; technical implementation complete as of 11 February 2026, pending CPS/RPKI ToC documentation updates</refcontent>
 </reference>
 
 <reference anchor='RIPE-2025-02' target='https://www.ripe.net/community/policies/proposals/2025-02/'>
@@ -555,6 +557,7 @@ Risk Management
         </author>
         <date year='2025'/>
     </front>
+    <refcontent>Accepted 15 October 2025; published as RIPE Document ripe-847</refcontent>
 </reference>
 
 <reference anchor='DEAD-CA' target='https://console.rpki-client.org/nonfunc.html'>
