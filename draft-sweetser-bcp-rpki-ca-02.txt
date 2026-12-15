@@ -91,7 +91,7 @@ Table of Contents
      5.2.  Dead CA Management  . . . . . . . . . . . . . . . . . . .  10
        5.2.1.  Detection Criteria  . . . . . . . . . . . . . . . . .  10
        5.2.2.  Registry Operator Actions . . . . . . . . . . . . . .  10
-     5.3.  Performance Issues  . . . . . . . . . . . . . . . . . . .  10
+     5.3.  Performance Issues  . . . . . . . . . . . . . . . . . . .  11
        5.3.1.  Performance Standards . . . . . . . . . . . . . . . .  11
        5.3.2.  Monitoring and Remediation  . . . . . . . . . . . . .  11
    6.  Monitoring and Alerting Framework . . . . . . . . . . . . . .  11
@@ -99,11 +99,11 @@ Table of Contents
      6.2.  CA Operator Self-Monitoring . . . . . . . . . . . . . . .  12
        6.2.1.  Required Monitoring Metrics . . . . . . . . . . . . .  12
        6.2.2.  Alerting Requirements . . . . . . . . . . . . . . . .  12
-     6.3.  Registry Operator Monitoring  . . . . . . . . . . . . . .  12
+     6.3.  Registry Operator Monitoring  . . . . . . . . . . . . . .  13
        6.3.1.  Monitoring Scope  . . . . . . . . . . . . . . . . . .  13
        6.3.2.  Automated Detection . . . . . . . . . . . . . . . . .  13
      6.4.  Validator-side Monitoring . . . . . . . . . . . . . . . .  13
-       6.4.1.  Recommended Metrics . . . . . . . . . . . . . . . . .  13
+       6.4.1.  Recommended Metrics . . . . . . . . . . . . . . . . .  14
        6.4.2.  Community Reporting . . . . . . . . . . . . . . . . .  14
    7.  CA Lifecycle Management . . . . . . . . . . . . . . . . . . .  14
 
@@ -116,30 +116,30 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
      7.1.  Pre-Delegation Requirements . . . . . . . . . . . . . . .  14
        7.1.1.  Technical Requirements  . . . . . . . . . . . . . . .  14
-     7.2.  Ongoing Operational Standards . . . . . . . . . . . . . .  14
+     7.2.  Ongoing Operational Standards . . . . . . . . . . . . . .  15
        7.2.1.  Operational Disciplines:  . . . . . . . . . . . . . .  15
        7.2.2.  Reporting Requirements  . . . . . . . . . . . . . . .  15
        7.2.3.  Continuous Improvement  . . . . . . . . . . . . . . .  15
      7.3.  Graceful Shutdown Procedures  . . . . . . . . . . . . . .  15
-       7.3.1.  Planning Requirements . . . . . . . . . . . . . . . .  15
+       7.3.1.  Planning Requirements . . . . . . . . . . . . . . . .  16
        7.3.2.  Migration Support . . . . . . . . . . . . . . . . . .  16
        7.3.3.  Final Procedures  . . . . . . . . . . . . . . . . . .  16
    8.  Registry Operator Responsibilities  . . . . . . . . . . . . .  16
      8.1.  Monitoring and Enforcement  . . . . . . . . . . . . . . .  16
        8.1.1.  Monitoring Infrastructure . . . . . . . . . . . . . .  16
-       8.1.2.  Enforcement Escalation  . . . . . . . . . . . . . . .  16
-       8.1.3.  Documentation and Communication . . . . . . . . . . .  16
+       8.1.2.  Enforcement Escalation  . . . . . . . . . . . . . . .  17
+       8.1.3.  Documentation and Communication . . . . . . . . . . .  17
      8.2.  Support and Community Engagement  . . . . . . . . . . . .  17
        8.2.1.  Support Services  . . . . . . . . . . . . . . . . . .  17
        8.2.2.  Community Coordination  . . . . . . . . . . . . . . .  17
-   9.  Implementation Considerations . . . . . . . . . . . . . . . .  17
-     9.1.  Deployment Strategies . . . . . . . . . . . . . . . . . .  17
-       9.1.1.  Phased Implementation . . . . . . . . . . . . . . . .  17
+   9.  Implementation Considerations . . . . . . . . . . . . . . . .  18
+     9.1.  Deployment Strategies . . . . . . . . . . . . . . . . . .  18
+       9.1.1.  Phased Implementation . . . . . . . . . . . . . . . .  18
      9.2.  Tooling and Automation  . . . . . . . . . . . . . . . . .  18
    10. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  19
    11. Security Considerations . . . . . . . . . . . . . . . . . . .  19
    12. Normative References  . . . . . . . . . . . . . . . . . . . .  20
-   13. Informative References  . . . . . . . . . . . . . . . . . . .  20
+   13. Informative References  . . . . . . . . . . . . . . . . . . .  21
    Appendix A.  GITHUB . . . . . . . . . . . . . . . . . . . . . . .  23
    Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  23
 
@@ -520,13 +520,18 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 5.2.1.  Detection Criteria
 
-   A CA SHOULD be considered persistently non-functional if: - Valid
-   manifest and CRL cannot be retrieved for more than 60 days
-   (equivalent to an Update Freshness value, as defined in
-   [I-D.fu-sidrops-rpki-repositories-monitoring], exceeding this
-   threshold) - Multiple publication points are consistently unreachable
-   - Published objects consistently fail validation - No response to
-   operational communications for extended periods
+   A CA SHOULD be considered persistently non-functional if:
+
+   *  No current manifest and CRL could be retrieved and validated for
+      more than 60 days, counted from the last successful retrieval and
+      validation.  This measures how long no valid, current manifest and
+      CRL have been available.  It differs from the Update Freshness
+      metric of [I-D.fu-sidrops-rpki-repositories-monitoring], which
+      measures time since the last observed repository update and does
+      not consider whether the published manifest and CRL are valid.
+   *  Multiple publication points are consistently unreachable
+   *  Published objects consistently fail validation
+   *  No response to operational communications for extended periods
 
 5.2.2.  Registry Operator Actions
 
@@ -546,6 +551,17 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
    *  Registry operators MUST provide clear communication about
       revocation policies and procedures to CA operators.
 
+
+
+
+
+
+
+Sweetser                  Expires 18 March 2027                [Page 10]
+
+Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+
+
 5.3.  Performance Issues
 
    A slow publication point delays every relying party that fetches from
@@ -554,13 +570,6 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
    publication engine to be highly available and monitored but does not
    set specific numeric targets; the following give registry operators a
    concrete baseline to adopt or adjust.
-
-
-
-Sweetser                  Expires 18 March 2027                [Page 10]
-
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
-
 
 5.3.1.  Performance Standards
 
@@ -601,6 +610,14 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
    formalized in documents such as
    [I-D.fu-sidrops-rpki-repositories-monitoring]:
 
+
+
+
+Sweetser                  Expires 18 March 2027                [Page 11]
+
+Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+
+
    *  Publication point reachability and response time
    *  Manifest freshness relative to its validity window
    *  Frequency and duration of unreachable states, and repeated
@@ -610,13 +627,6 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
       hashes valid, no orphaned or missing objects
    *  Validator-side fetch failures and the resource impact they impose
       on relying parties
-
-
-
-Sweetser                  Expires 18 March 2027                [Page 11]
-
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
-
 
    CA operators, registry operators, and validator operators each
    observe these indicators from a different vantage point.  The
@@ -656,6 +666,14 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
    *  CA operators SHOULD implement redundant monitoring systems to
       prevent single points of failure.
+
+
+
+Sweetser                  Expires 18 March 2027                [Page 12]
+
+Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+
+
    *  CA operators SHOULD use external monitoring services to detect
       outages from validator perspectives.
    *  CA operators SHOULD maintain historical monitoring data for trend
@@ -666,13 +684,6 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
    Registry operators MUST implement monitoring systems to oversee all
    delegated CAs under their authority, covering the indicators in
    Section 6.1 aggregated across the delegated CA population.
-
-
-
-Sweetser                  Expires 18 March 2027                [Page 12]
-
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
-
 
 6.3.1.  Monitoring Scope
 
@@ -711,6 +722,14 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
    [I-D.fu-sidrops-rpki-repositories-monitoring] defines a candidate set
    of externally-observable repository-health metrics (reachability,
    availability, content-integrity, and churn ratios) that validator
+
+
+
+Sweetser                  Expires 18 March 2027                [Page 13]
+
+Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+
+
    operators MAY adopt as a starting point for the metrics below.
 
 6.4.1.  Recommended Metrics
@@ -720,15 +739,6 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
    *  Repository size and change detection
    *  Error categorization and frequency analysis
    *  Resource consumption per CA
-
-
-
-
-
-Sweetser                  Expires 18 March 2027                [Page 13]
-
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
-
 
 6.4.2.  Community Reporting
 
@@ -767,6 +777,15 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
    Validation Process:
 
+
+
+
+
+Sweetser                  Expires 18 March 2027                [Page 14]
+
+Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+
+
    *  Registry operators SHOULD implement technical validation of CA
       infrastructure before delegation.
    *  Registry operators MAY require probationary periods for new
@@ -778,13 +797,6 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
    Delegated CA operators MUST maintain high operational standards
    throughout the lifecycle of their delegation.
-
-
-
-Sweetser                  Expires 18 March 2027                [Page 14]
-
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
-
 
 7.2.1.  Operational Disciplines:
 
@@ -821,6 +833,15 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
    CA operators planning to discontinue operations MUST follow
    established procedures to minimize ecosystem disruption.
 
+
+
+
+
+Sweetser                  Expires 18 March 2027                [Page 15]
+
+Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+
+
 7.3.1.  Planning Requirements
 
    For planned CA retirement:
@@ -833,14 +854,6 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
       to facilitate migration.
    *  CA operators MUST maintain service levels during the shutdown
       transition period.
-
-
-
-
-Sweetser                  Expires 18 March 2027                [Page 15]
-
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
-
 
 7.3.2.  Migration Support
 
@@ -874,20 +887,7 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
    Service Level Agreements (SLAs) and associated enforcement procedures
    for delegated CAs.
 
-8.1.2.  Enforcement Escalation
 
-   Registry operators SHOULD implement progressive enforcement: 1.
-   Automated monitoring alerts and initial operator notification 2.
-   Formal operator notification within 24-48 hours of issue detection 3.
-   An observation period allowing the operator to respond and remediate
-   before further escalation 4.  Public visibility of persistent issues
-   within one week 5.  Revocation procedures for issues persisting
-   longer than 60-90 days (see Section 5.2)
-
-   The specific timeframes MAY be adjusted based on the severity of the
-   operational issue and its impact on the RPKI ecosystem.
-
-8.1.3.  Documentation and Communication
 
 
 
@@ -897,6 +897,25 @@ Sweetser                  Expires 18 March 2027                [Page 16]
 
 Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
+
+8.1.2.  Enforcement Escalation
+
+   Registry operators SHOULD implement progressive enforcement:
+
+   1.  Automated monitoring alerts and initial operator notification
+   2.  Formal operator notification within 24-48 hours of issue
+       detection
+   3.  An observation period allowing the operator to respond and
+       remediate before further escalation
+   4.  Public visibility of persistent issues within one week
+   5.  Revocation, as described in Section 5.2, once no current manifest
+       and CRL have been retrieved and validated for more than 60-90
+       days, counted from the last successful retrieval and validation
+
+   The specific timeframes MAY be adjusted based on the severity of the
+   operational issue and its impact on the RPKI ecosystem.
+
+8.1.3.  Documentation and Communication
 
    *  Registry operators MUST maintain clear documentation of monitoring
       criteria and enforcement procedures.
@@ -927,6 +946,14 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
       on operational standards and procedures.
    *  Registry operators SHOULD participate in operational working
       groups and standards development.
+
+
+
+Sweetser                  Expires 18 March 2027                [Page 17]
+
+Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+
+
    *  Registry operators SHOULD share operational experience and lessons
       learned with the broader community.
 
@@ -946,13 +973,6 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
    *  Begin collecting data on CA performance and validator impact
 
    Phase 2: Implement basic operational standards
-
-
-
-Sweetser                  Expires 18 March 2027                [Page 17]
-
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
-
 
    *  Deploy availability and reliability requirements
    *  Establish publication discipline practices
@@ -981,6 +1001,15 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
    Recommended Tools:
 
    *  RPKI validator software for continuous validation testing
+
+
+
+
+Sweetser                  Expires 18 March 2027                [Page 18]
+
+Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+
+
    *  Monitoring systems with RPKI-specific metrics and alerting,
       potentially built on a canonical cache representation such as
       [I-D.ietf-sidrops-rpki-ccr] for audit and analytics pipelines
@@ -1001,15 +1030,6 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
    *  Tools SHOULD integrate with existing operational infrastructure.
    *  Monitoring systems SHOULD provide standard APIs for integration
       with other operational tools.
-
-
-
-
-Sweetser                  Expires 18 March 2027                [Page 18]
-
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
-
-
    *  CA operators SHOULD implement automation carefully to avoid
       creating new failure modes.
 
@@ -1038,6 +1058,14 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
       service attacks.
    *  Monitoring systems MUST be protected against false reporting or
       manipulation.
+
+
+
+Sweetser                  Expires 18 March 2027                [Page 19]
+
+Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+
+
    *  Community reporting mechanisms MUST prevent abuse while
       encouraging legitimate feedback.
    *  The health indicators in Section 6.1 are, by design, externally
@@ -1048,24 +1076,6 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
       operators SHOULD corroborate signals from multiple independent
       vantage points before acting on them, particularly before
       revocation.
-
-
-
-
-
-
-
-
-
-
-
-
-
-Sweetser                  Expires 18 March 2027                [Page 19]
-
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
-
-
    *  Fronting a publication point with a CDN (see Section 4.1) places a
       third party between the CA and relying parties.  The CDN cannot
       alter signed RPKI objects undetected, but RRDP notification files
@@ -1104,6 +1114,14 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 12.  Normative References
 
+
+
+
+Sweetser                  Expires 18 March 2027                [Page 20]
+
+Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+
+
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
@@ -1114,13 +1132,6 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
               May 2017, <https://www.rfc-editor.org/info/rfc8174>.
 
 13.  Informative References
-
-
-
-Sweetser                  Expires 18 March 2027                [Page 20]
-
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
-
 
    [APNIC-PROP166]
               APNIC, "prop-166: Revocation of Persistently Non-
@@ -1160,6 +1171,13 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
               <https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-
               publication-server-bcp-13>.
 
+
+
+Sweetser                  Expires 18 March 2027                [Page 21]
+
+Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+
+
    [I-D.ietf-sidrops-rpki-ccr]
               Snijders, J., Bakker, B., Bruijnzeels, T., and T. Buehler,
               "A Profile for Resource Public Key Infrastructure (RPKI)
@@ -1167,16 +1185,6 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
               Internet-Draft, draft-ietf-sidrops-rpki-ccr-11, 1 July
               2026, <https://datatracker.ietf.org/doc/html/draft-ietf-
               sidrops-rpki-ccr-11>.
-
-
-
-
-
-
-Sweetser                  Expires 18 March 2027                [Page 21]
-
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
-
 
    [RFC3647]  Chokhani, S., Ford, W., Sabett, R., Merrill, C., and S.
               Wu, "Internet X.509 Public Key Infrastructure Certificate
@@ -1219,20 +1227,17 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
               DOI 10.17487/RFC7020, August 2013,
               <https://www.rfc-editor.org/info/rfc7020>.
 
-   [RFC8181]  Weiler, S., Sonalker, A., and R. Austein, "A Publication
-              Protocol for the Resource Public Key Infrastructure
-              (RPKI)", RFC 8181, DOI 10.17487/RFC8181, July 2017,
-              <https://www.rfc-editor.org/info/rfc8181>.
-
-
-
-
 
 
 Sweetser                  Expires 18 March 2027                [Page 22]
 
 Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
+
+   [RFC8181]  Weiler, S., Sonalker, A., and R. Austein, "A Publication
+              Protocol for the Resource Public Key Infrastructure
+              (RPKI)", RFC 8181, DOI 10.17487/RFC8181, July 2017,
+              <https://www.rfc-editor.org/info/rfc8181>.
 
    [RFC8182]  Bruijnzeels, T., Muravskiy, O., Weber, B., and R. Austein,
               "The RPKI Repository Delta Protocol (RRDP)", RFC 8182,
@@ -1275,6 +1280,16 @@ Appendix A.  GITHUB
 
 Author's Address
 
+
+
+
+
+
+Sweetser                  Expires 18 March 2027                [Page 23]
+
+Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+
+
    Terence Charles Sweetser
    Internet Engineering & Infrastructure Strategic Initiative
    Wynnum, QLD
@@ -1285,4 +1300,45 @@ Author's Address
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 23]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sweetser                  Expires 18 March 2027                [Page 24]

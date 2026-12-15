@@ -202,7 +202,8 @@ Persistently non-functional CAs create significant waste in the RPKI ecosystem a
 ### Detection Criteria
 
 A CA **SHOULD** be considered persistently non-functional if:
-   - Valid manifest and CRL cannot be retrieved for more than 60 days (equivalent to an Update Freshness value, as defined in [@I-D.fu-sidrops-rpki-repositories-monitoring], exceeding this threshold)
+
+   - No current manifest and CRL could be retrieved and validated for more than 60 days, counted from the last successful retrieval and validation. This measures how long no valid, current manifest and CRL have been available. It differs from the Update Freshness metric of [@I-D.fu-sidrops-rpki-repositories-monitoring], which measures time since the last observed repository update and does not consider whether the published manifest and CRL are valid.
    - Multiple publication points are consistently unreachable
    - Published objects consistently fail validation
    - No response to operational communications for extended periods
@@ -414,11 +415,12 @@ Registry operators **MUST** implement the monitoring capabilities described in (
 ### Enforcement Escalation
 
 Registry operators **SHOULD** implement progressive enforcement:
+
    1. Automated monitoring alerts and initial operator notification
    2. Formal operator notification within 24-48 hours of issue detection
    3. An observation period allowing the operator to respond and remediate before further escalation
    4. Public visibility of persistent issues within one week
-   5. Revocation procedures for issues persisting longer than 60-90 days (see (#dead-ca-management))
+   5. Revocation, as described in (#dead-ca-management), once no current manifest and CRL have been retrieved and validated for more than 60-90 days, counted from the last successful retrieval and validation
 
 The specific timeframes **MAY** be adjusted based on the severity of the operational issue and its impact on the RPKI ecosystem.
 

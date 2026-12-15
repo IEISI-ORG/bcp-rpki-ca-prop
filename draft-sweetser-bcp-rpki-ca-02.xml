@@ -189,11 +189,14 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 <t>Persistently non-functional CAs create significant waste in the RPKI ecosystem and <bcp14>MUST</bcp14> be managed through clear lifecycle policies.</t>
 
 <section anchor="detection-criteria"><name>Detection Criteria</name>
-<t>A CA <bcp14>SHOULD</bcp14> be considered persistently non-functional if:
-   - Valid manifest and CRL cannot be retrieved for more than 60 days (equivalent to an Update Freshness value, as defined in <xref target="I-D.fu-sidrops-rpki-repositories-monitoring"></xref>, exceeding this threshold)
-   - Multiple publication points are consistently unreachable
-   - Published objects consistently fail validation
-   - No response to operational communications for extended periods</t>
+<t>A CA <bcp14>SHOULD</bcp14> be considered persistently non-functional if:</t>
+
+<ul spacing="compact">
+<li>No current manifest and CRL could be retrieved and validated for more than 60 days, counted from the last successful retrieval and validation. This measures how long no valid, current manifest and CRL have been available. It differs from the Update Freshness metric of <xref target="I-D.fu-sidrops-rpki-repositories-monitoring"></xref>, which measures time since the last observed repository update and does not consider whether the published manifest and CRL are valid.</li>
+<li>Multiple publication points are consistently unreachable</li>
+<li>Published objects consistently fail validation</li>
+<li>No response to operational communications for extended periods</li>
+</ul>
 </section>
 
 <section anchor="registry-operator-actions"><name>Registry Operator Actions</name>
@@ -453,12 +456,15 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 </section>
 
 <section anchor="enforcement-escalation"><name>Enforcement Escalation</name>
-<t>Registry operators <bcp14>SHOULD</bcp14> implement progressive enforcement:
-   1. Automated monitoring alerts and initial operator notification
-   2. Formal operator notification within 24-48 hours of issue detection
-   3. An observation period allowing the operator to respond and remediate before further escalation
-   4. Public visibility of persistent issues within one week
-   5. Revocation procedures for issues persisting longer than 60-90 days (see <xref target="dead-ca-management"></xref>)</t>
+<t>Registry operators <bcp14>SHOULD</bcp14> implement progressive enforcement:</t>
+
+<ol spacing="compact">
+<li>Automated monitoring alerts and initial operator notification</li>
+<li>Formal operator notification within 24-48 hours of issue detection</li>
+<li>An observation period allowing the operator to respond and remediate before further escalation</li>
+<li>Public visibility of persistent issues within one week</li>
+<li>Revocation, as described in <xref target="dead-ca-management"></xref>, once no current manifest and CRL have been retrieved and validated for more than 60-90 days, counted from the last successful retrieval and validation</li>
+</ol>
 <t>The specific timeframes <bcp14>MAY</bcp14> be adjusted based on the severity of the operational issue and its impact on the RPKI ecosystem.</t>
 </section>
 
