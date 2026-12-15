@@ -129,6 +129,9 @@ jobs:
         run: echo "${{ steps.submitcheck.outputs.current }}" > .ietf-submission-state
 
       - name: Commit those files
+        # Pull request runs check out a detached, shallow merge commit with no
+        # branch to push to, so only commit regenerated files on a push.
+        if: github.event_name == 'push'
         uses: stefanzweifel/git-auto-commit-action@v6
         with:
           commit_message: Automated update of xml/txt/html versions
