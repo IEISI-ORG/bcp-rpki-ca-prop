@@ -1801,7 +1801,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 </li>
             <li class="compact" id="section-5.1.1-6.2">Registry operators <span class="bcp14">SHOULD</span> apply progressive operational restrictions for CAs exhibiting flapping behavior.<a href="#section-5.1.1-6.2" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-5.1.1-6.3">Registry operators <span class="bcp14">SHOULD</span> require stabilization periods before allowing re-delegation after revocation due to flapping.<a href="#section-5.1.1-6.3" class="pilcrow">¶</a>
+            <li class="compact" id="section-5.1.1-6.3">Registry operators <span class="bcp14">SHOULD</span> require a period of stable operation before lifting restrictions applied under the previous item. Flapping alone is not grounds for revocation: a flapping CA still makes a current manifest and CRL available at intervals, so it does not meet the revocation condition in <a href="#dead-ca-management" class="auto internal xref">Section 5.2</a>.<a href="#section-5.1.1-6.3" class="pilcrow">¶</a>
 </li>
           </ul>
 </section>

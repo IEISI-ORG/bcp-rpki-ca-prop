@@ -193,7 +193,7 @@ Registry Operator Flapping Detection:
 
    - Registry operators **SHOULD** implement automated flapping detection algorithms monitoring CA state changes over time.
    - Registry operators **SHOULD** apply progressive operational restrictions for CAs exhibiting flapping behavior.
-   - Registry operators **SHOULD** require stabilization periods before allowing re-delegation after revocation due to flapping.
+   - Registry operators **SHOULD** require a period of stable operation before lifting restrictions applied under the previous item. Flapping alone is not grounds for revocation: a flapping CA still makes a current manifest and CRL available at intervals, so it does not meet the revocation condition in (#dead-ca-management).
 
 ## Dead CA Management
 
