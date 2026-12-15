@@ -211,7 +211,7 @@ A CA **SHOULD** be considered persistently non-functional if:
 
    - Registry operators **MUST** implement automated monitoring to detect persistently non-functional CAs.
    - Registry operators **MUST** make reasonable efforts to contact CA operators before taking revocation actions.
-   - Registry operators **SHOULD** revoke delegations for CAs that remain non-functional for more than 60-90 days after initial contact attempts; adopted regional practice varies within this range, for example 60 days under [@APNIC-PROP166] and 90 days under [@RIPE-2025-02].
+   - Registry operators **SHOULD** revoke the delegation of a CA whose current manifest and CRL could not be retrieved and validated for more than 60-90 days. The period is counted from the last time a current manifest and CRL were retrieved and validated, not from the first contact attempt, so the contact required above takes place within it. Adopted regional practice varies within this range: two months under [@APNIC-PROP166], which APNIC applies as 60 days, and three months under [@RIPE-2025-02], which the RIPE NCC's impact analysis applies as 90 days.
    - Registry operators **MUST** provide clear communication about revocation policies and procedures to CA operators.
 
 ## Performance Issues

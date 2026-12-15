@@ -92,7 +92,7 @@ Table of Contents
        5.2.1.  Detection Criteria  . . . . . . . . . . . . . . . . .  10
        5.2.2.  Registry Operator Actions . . . . . . . . . . . . . .  10
      5.3.  Performance Issues  . . . . . . . . . . . . . . . . . . .  10
-       5.3.1.  Performance Standards . . . . . . . . . . . . . . . .  10
+       5.3.1.  Performance Standards . . . . . . . . . . . . . . . .  11
        5.3.2.  Monitoring and Remediation  . . . . . . . . . . . . .  11
    6.  Monitoring and Alerting Framework . . . . . . . . . . . . . .  11
      6.1.  Core Health Indicators  . . . . . . . . . . . . . . . . .  11
@@ -534,11 +534,15 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
       persistently non-functional CAs.
    *  Registry operators MUST make reasonable efforts to contact CA
       operators before taking revocation actions.
-   *  Registry operators SHOULD revoke delegations for CAs that remain
-      non-functional for more than 60-90 days after initial contact
-      attempts; adopted regional practice varies within this range, for
-      example 60 days under [APNIC-PROP166] and 90 days under
-      [RIPE-2025-02].
+   *  Registry operators SHOULD revoke the delegation of a CA whose
+      current manifest and CRL could not be retrieved and validated for
+      more than 60-90 days.  The period is counted from the last time a
+      current manifest and CRL were retrieved and validated, not from
+      the first contact attempt, so the contact required above takes
+      place within it.  Adopted regional practice varies within this
+      range: two months under [APNIC-PROP166], which APNIC applies as 60
+      days, and three months under [RIPE-2025-02], which the RIPE NCC's
+      impact analysis applies as 90 days.
    *  Registry operators MUST provide clear communication about
       revocation policies and procedures to CA operators.
 
@@ -551,16 +555,14 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
    set specific numeric targets; the following give registry operators a
    concrete baseline to adopt or adjust.
 
-5.3.1.  Performance Standards
-
-
-
 
 
 Sweetser                  Expires 18 March 2027                [Page 10]
 
 Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
+
+5.3.1.  Performance Standards
 
    *  Publication points SHOULD respond to HTTP requests within 10
       seconds under normal conditions.
@@ -608,8 +610,6 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
       hashes valid, no orphaned or missing objects
    *  Validator-side fetch failures and the resource impact they impose
       on relying parties
-
-
 
 
 
@@ -1156,9 +1156,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
               J. Snijders, "Best Practices for Operating Resource Public
               Key Infrastructure (RPKI) Publication Services", Work in
               Progress, Internet-Draft, draft-ietf-sidrops-publication-
-              server-bcp-11, 15 September 2026,
+              server-bcp-13, 4 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-
-              publication-server-bcp-11>.
+              publication-server-bcp-13>.
 
    [I-D.ietf-sidrops-rpki-ccr]
               Snijders, J., Bakker, B., Bruijnzeels, T., and T. Buehler,
