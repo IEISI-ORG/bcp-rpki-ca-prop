@@ -114,7 +114,7 @@ Inconsistent Policies: Conflicting or rapidly changing ROA/ASPA publications tha
 
 ##  Availability and Reliability Standards
 
-A delegated CA's objects are usable only while relying parties can fetch them. [@I-D.ietf-sidrops-publication-server-bcp] calls for the publication engine itself to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.
+A delegated CA's objects are usable only while relying parties can fetch them. Sections 3.2 and 5.4 of [@I-D.ietf-sidrops-publication-server-bcp] call for both the CA-facing publication engine and the public-facing repository to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.
 
 ### Availability Requirements
 
@@ -143,7 +143,7 @@ Delegated CA operators **MUST** follow disciplined publication practices to mini
 
 ### Publication Practices
 
-   - CA operators **MUST** implement atomic publication updates to prevent temporary inconsistencies between manifests and published objects, consistent with the RRDP publication ordering required by [@I-D.ietf-sidrops-publication-server-bcp].
+   - CA operators **MUST** submit each set of related changes (for example, new objects together with the manifest and CRL that list them) in a single multi-element query to the publication server [@RFC8181], as described in Section 3.4 of [@I-D.ietf-sidrops-publication-server-bcp], to prevent temporary inconsistencies between manifests and published objects. Making those changes visible to relying parties in a consistent order is the publication service's responsibility (Section 5.9.1 of [@I-D.ietf-sidrops-publication-server-bcp]).
    - CA operators **MUST** maintain consistent object naming and URI structure throughout the CA's operational lifetime.
    - CA operators **SHOULD NOT** publish manifest updates more frequently than every 30 minutes without operational justification. This governs how often a CA regenerates its manifest, distinct from the publication-engine resynchronization and RRDP delta-production limits in [@I-D.ietf-sidrops-publication-server-bcp].
    - CA operators **SHOULD** batch certificate operations to minimize publication frequency while maintaining security.
@@ -217,7 +217,7 @@ A CA **SHOULD** be considered persistently non-functional if:
 
 ## Performance Issues
 
-A slow publication point delays every relying party that fetches from it, and timeouts can cause relying parties to fall back to stale cached data. [@I-D.ietf-sidrops-publication-server-bcp] calls for the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.
+A slow publication point delays every relying party that fetches from it, and timeouts can cause relying parties to fall back to stale cached data. [@I-D.ietf-sidrops-publication-server-bcp] calls for the publication service to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.
 
 ### Performance Standards
 
@@ -228,7 +228,9 @@ A slow publication point delays every relying party that fetches from it, and ti
 
 ### Monitoring and Remediation
 
-   - CA operators **MUST** measure the response time and error rate of each publication point at least once per hour, the refresh interval commonly used by relying parties, and **SHOULD** measure at least every 15 minutes so that flapping shorter than one hour (see (#flapping-ca-detection-and-mitigation)) is detectable. Round-trip tracking of expected versus observed re-issued objects, as described in [@I-D.ietf-sidrops-publication-server-bcp], is a **RECOMMENDED** technique.
+   - CA operators **MUST** measure the response time and error rate of each publication point at least once per hour, the refresh interval commonly used by relying parties, and **SHOULD** measure at least every 15 minutes so that flapping shorter than one hour (see (#flapping-ca-detection-and-mitigation)) is detectable.
+
+   - CA operators **SHOULD** also measure publication latency, the time from submitting an object to its appearance in the public repository, by tracking the expected and observed appearance of re-issued objects as described in Section 3.2 of [@I-D.ietf-sidrops-publication-server-bcp].
 
    - CA operators **SHOULD** implement automated alerting for performance degradation.
 
@@ -254,7 +256,7 @@ Delegated CA operators **MUST** implement comprehensive monitoring of their infr
 
 ### Required Monitoring Metrics
 
-   - Publication point availability and response time from multiple geographic locations, per the monitoring guidance in [@I-D.ietf-sidrops-publication-server-bcp]
+   - Publication point availability and response time from multiple geographic locations, including from outside the operator's own network, for example with a canary relying party as described in Section 5.3 of [@I-D.ietf-sidrops-publication-server-bcp]
    - Manifest freshness and validity period remaining
    - Object count and repository size trends over time
    - Certificate expiration schedules and renewal status

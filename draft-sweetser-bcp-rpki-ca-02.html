@@ -1632,7 +1632,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
         <h3 id="name-availability-and-reliabilit">
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-availability-and-reliabilit" class="section-name selfRef">Availability and Reliability Standards</a>
         </h3>
-<p id="section-4.1-1">A delegated CA's objects are usable only while relying parties can fetch them. <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> calls for the publication engine itself to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-1">A delegated CA's objects are usable only while relying parties can fetch them. Sections 3.2 and 5.4 of <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> call for both the CA-facing publication engine and the public-facing repository to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
 <div id="availability-requirements">
 <section id="section-4.1.1">
           <h4 id="name-availability-requirements">
@@ -1698,7 +1698,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 <a href="#section-4.2.2" class="section-number selfRef">4.2.2. </a><a href="#name-publication-practices" class="section-name selfRef">Publication Practices</a>
           </h4>
 <ul class="compact">
-<li class="compact" id="section-4.2.2-1.1">CA operators <span class="bcp14">MUST</span> implement atomic publication updates to prevent temporary inconsistencies between manifests and published objects, consistent with the RRDP publication ordering required by <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>.<a href="#section-4.2.2-1.1" class="pilcrow">¶</a>
+<li class="compact" id="section-4.2.2-1.1">CA operators <span class="bcp14">MUST</span> submit each set of related changes (for example, new objects together with the manifest and CRL that list them) in a single multi-element query to the publication server <span>[<a href="#RFC8181" class="cite xref">RFC8181</a>]</span>, as described in Section 3.4 of <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>, to prevent temporary inconsistencies between manifests and published objects. Making those changes visible to relying parties in a consistent order is the publication service's responsibility (Section 5.9.1 of <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>).<a href="#section-4.2.2-1.1" class="pilcrow">¶</a>
 </li>
             <li class="compact" id="section-4.2.2-1.2">CA operators <span class="bcp14">MUST</span> maintain consistent object naming and URI structure throughout the CA's operational lifetime.<a href="#section-4.2.2-1.2" class="pilcrow">¶</a>
 </li>
@@ -1856,7 +1856,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
         <h3 id="name-performance-issues">
 <a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-performance-issues" class="section-name selfRef">Performance Issues</a>
         </h3>
-<p id="section-5.3-1">A slow publication point delays every relying party that fetches from it, and timeouts can cause relying parties to fall back to stale cached data. <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> calls for the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.3-1">A slow publication point delays every relying party that fetches from it, and timeouts can cause relying parties to fall back to stale cached data. <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> calls for the publication service to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
 <div id="performance-standards">
 <section id="section-5.3.1">
           <h4 id="name-performance-standards">
@@ -1881,13 +1881,16 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
           </h4>
 <ul class="normal">
 <li class="normal" id="section-5.3.2-1.1">
-              <p id="section-5.3.2-1.1.1">CA operators <span class="bcp14">MUST</span> measure the response time and error rate of each publication point at least once per hour, the refresh interval commonly used by relying parties, and <span class="bcp14">SHOULD</span> measure at least every 15 minutes so that flapping shorter than one hour (see <a href="#flapping-ca-detection-and-mitigation" class="auto internal xref">Section 5.1</a>) is detectable. Round-trip tracking of expected versus observed re-issued objects, as described in <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>, is a <span class="bcp14">RECOMMENDED</span> technique.<a href="#section-5.3.2-1.1.1" class="pilcrow">¶</a></p>
+              <p id="section-5.3.2-1.1.1">CA operators <span class="bcp14">MUST</span> measure the response time and error rate of each publication point at least once per hour, the refresh interval commonly used by relying parties, and <span class="bcp14">SHOULD</span> measure at least every 15 minutes so that flapping shorter than one hour (see <a href="#flapping-ca-detection-and-mitigation" class="auto internal xref">Section 5.1</a>) is detectable.<a href="#section-5.3.2-1.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-5.3.2-1.2">
-              <p id="section-5.3.2-1.2.1">CA operators <span class="bcp14">SHOULD</span> implement automated alerting for performance degradation.<a href="#section-5.3.2-1.2.1" class="pilcrow">¶</a></p>
+              <p id="section-5.3.2-1.2.1">CA operators <span class="bcp14">SHOULD</span> also measure publication latency, the time from submitting an object to its appearance in the public repository, by tracking the expected and observed appearance of re-issued objects as described in Section 3.2 of <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>.<a href="#section-5.3.2-1.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-5.3.2-1.3">
-              <p id="section-5.3.2-1.3.1">CA operators <span class="bcp14">MUST</span> maintain a documented procedure for responding to performance alerts that names an on-call contact and a target time to begin remediation. A target of one hour is <span class="bcp14">RECOMMENDED</span>, matching the hot-standby takeover time in <a href="#availability-and-reliability-standards" class="auto internal xref">Section 4.1</a>.<a href="#section-5.3.2-1.3.1" class="pilcrow">¶</a></p>
+              <p id="section-5.3.2-1.3.1">CA operators <span class="bcp14">SHOULD</span> implement automated alerting for performance degradation.<a href="#section-5.3.2-1.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-5.3.2-1.4">
+              <p id="section-5.3.2-1.4.1">CA operators <span class="bcp14">MUST</span> maintain a documented procedure for responding to performance alerts that names an on-call contact and a target time to begin remediation. A target of one hour is <span class="bcp14">RECOMMENDED</span>, matching the hot-standby takeover time in <a href="#availability-and-reliability-standards" class="auto internal xref">Section 4.1</a>.<a href="#section-5.3.2-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -1934,7 +1937,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 <a href="#section-6.2.1" class="section-number selfRef">6.2.1. </a><a href="#name-required-monitoring-metrics" class="section-name selfRef">Required Monitoring Metrics</a>
           </h4>
 <ul class="compact">
-<li class="compact" id="section-6.2.1-1.1">Publication point availability and response time from multiple geographic locations, per the monitoring guidance in <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span><a href="#section-6.2.1-1.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.2.1-1.1">Publication point availability and response time from multiple geographic locations, including from outside the operator's own network, for example with a canary relying party as described in Section 5.3 of <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span><a href="#section-6.2.1-1.1" class="pilcrow">¶</a>
 </li>
             <li class="compact" id="section-6.2.1-1.2">Manifest freshness and validity period remaining<a href="#section-6.2.1-1.2" class="pilcrow">¶</a>
 </li>

@@ -80,7 +80,7 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 <section anchor="operational-requirements-for-delegated-cas"><name>Operational Requirements for Delegated CAs</name>
 
 <section anchor="availability-and-reliability-standards"><name>Availability and Reliability Standards</name>
-<t>A delegated CA's objects are usable only while relying parties can fetch them. <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref> calls for the publication engine itself to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.</t>
+<t>A delegated CA's objects are usable only while relying parties can fetch them. Sections 3.2 and 5.4 of <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref> call for both the CA-facing publication engine and the public-facing repository to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.</t>
 
 <section anchor="availability-requirements"><name>Availability Requirements</name>
 
@@ -119,7 +119,7 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 <section anchor="publication-practices"><name>Publication Practices</name>
 
 <ul spacing="compact">
-<li>CA operators <bcp14>MUST</bcp14> implement atomic publication updates to prevent temporary inconsistencies between manifests and published objects, consistent with the RRDP publication ordering required by <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref>.</li>
+<li>CA operators <bcp14>MUST</bcp14> submit each set of related changes (for example, new objects together with the manifest and CRL that list them) in a single multi-element query to the publication server <xref target="RFC8181"></xref>, as described in Section 3.4 of <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref>, to prevent temporary inconsistencies between manifests and published objects. Making those changes visible to relying parties in a consistent order is the publication service's responsibility (Section 5.9.1 of <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref>).</li>
 <li>CA operators <bcp14>MUST</bcp14> maintain consistent object naming and URI structure throughout the CA's operational lifetime.</li>
 <li>CA operators <bcp14>SHOULD NOT</bcp14> publish manifest updates more frequently than every 30 minutes without operational justification. This governs how often a CA regenerates its manifest, distinct from the publication-engine resynchronization and RRDP delta-production limits in <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref>.</li>
 <li>CA operators <bcp14>SHOULD</bcp14> batch certificate operations to minimize publication frequency while maintaining security.</li>
@@ -211,7 +211,7 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 </section>
 
 <section anchor="performance-issues"><name>Performance Issues</name>
-<t>A slow publication point delays every relying party that fetches from it, and timeouts can cause relying parties to fall back to stale cached data. <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref> calls for the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.</t>
+<t>A slow publication point delays every relying party that fetches from it, and timeouts can cause relying parties to fall back to stale cached data. <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref> calls for the publication service to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.</t>
 
 <section anchor="performance-standards"><name>Performance Standards</name>
 
@@ -226,7 +226,9 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 <section anchor="monitoring-and-remediation"><name>Monitoring and Remediation</name>
 
 <ul>
-<li><t>CA operators <bcp14>MUST</bcp14> measure the response time and error rate of each publication point at least once per hour, the refresh interval commonly used by relying parties, and <bcp14>SHOULD</bcp14> measure at least every 15 minutes so that flapping shorter than one hour (see <xref target="flapping-ca-detection-and-mitigation"></xref>) is detectable. Round-trip tracking of expected versus observed re-issued objects, as described in <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref>, is a <bcp14>RECOMMENDED</bcp14> technique.</t>
+<li><t>CA operators <bcp14>MUST</bcp14> measure the response time and error rate of each publication point at least once per hour, the refresh interval commonly used by relying parties, and <bcp14>SHOULD</bcp14> measure at least every 15 minutes so that flapping shorter than one hour (see <xref target="flapping-ca-detection-and-mitigation"></xref>) is detectable.</t>
+</li>
+<li><t>CA operators <bcp14>SHOULD</bcp14> also measure publication latency, the time from submitting an object to its appearance in the public repository, by tracking the expected and observed appearance of re-issued objects as described in Section 3.2 of <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref>.</t>
 </li>
 <li><t>CA operators <bcp14>SHOULD</bcp14> implement automated alerting for performance degradation.</t>
 </li>
@@ -258,7 +260,7 @@ and made available to relying parties <xref target="RFC8181"></xref><xref target
 <section anchor="required-monitoring-metrics"><name>Required Monitoring Metrics</name>
 
 <ul spacing="compact">
-<li>Publication point availability and response time from multiple geographic locations, per the monitoring guidance in <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref></li>
+<li>Publication point availability and response time from multiple geographic locations, including from outside the operator's own network, for example with a canary relying party as described in Section 5.3 of <xref target="I-D.ietf-sidrops-publication-server-bcp"></xref></li>
 <li>Manifest freshness and validity period remaining</li>
 <li>Object count and repository size trends over time</li>
 <li>Certificate expiration schedules and renewal status</li>
