@@ -192,7 +192,12 @@ CA Operator Anti-Flapping Measures:
 Registry Operator Flapping Detection:
 
    - Registry operators **SHOULD** implement automated flapping detection algorithms monitoring CA state changes over time.
-   - Registry operators **SHOULD** apply progressive operational restrictions for CAs exhibiting flapping behavior.
+   - Registry operators **SHOULD** apply progressive operational restrictions to a CA whose flapping persists after steps 1 to 3 of (#enforcement-escalation). Each restriction is subject to the registry's published policy and to the services the registry offers, and each is applied only if the previous one has not stopped the flapping:
+
+     1. Listing the CA's status in the registry's public operational reporting, as in step 4 of (#enforcement-escalation).
+     2. Offering to move the resource holder to the registry's hosted CA service. The resource holder may decline.
+     3. Requiring, as a condition of continued certification, that the CA publish through the registry's publication service [@RFC8181]. The CA keeps its keys and its own issuance; only the repository moves. Section 5.4 of [@I-D.ietf-sidrops-publication-server-bcp] recommends this arrangement for small repositories that serve a single CA.
+
    - Registry operators **SHOULD** require a period of stable operation before lifting restrictions applied under the previous item. Flapping alone is not grounds for revocation: a flapping CA still makes a current manifest and CRL available at intervals, so it does not meet the revocation condition in (#dead-ca-management).
 
 ## Dead CA Management
