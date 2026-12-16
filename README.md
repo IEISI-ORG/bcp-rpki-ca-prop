@@ -106,7 +106,7 @@ This is an active Internet-Draft under development. Contributions are welcome:
 
 ## Current Status
 
-**Draft Status**: draft-sweetser-bcp-rpki-ca-02, renewing after the -01 submission expired on 2026-03-31 (the datatracker's submission API requires strictly sequential revisions, so this renewal is numbered -02 despite an earlier, never-submitted local -02 build having existed in this repo's history)
+**Draft Status**: [draft-sweetser-bcp-rpki-ca-03](https://datatracker.ietf.org/doc/draft-sweetser-bcp-rpki-ca/), posted 16 December 2026; expires 19 June 2027
 
 **Target**: IETF Best Current Practice (BCP)
 
@@ -114,7 +114,7 @@ This is an active Internet-Draft under development. Contributions are welcome:
 
 ### Recent Updates
 - Renewal pass (-02, posted 14 September 2026): resolved a mis-citation, removed duplicated content between the Problem Statement and the operational sections, and softened hardcoded numeric SLAs (99.5% availability, 10s response time, etc.) to SHOULD/RECOMMENDED so the document doesn't contradict its own "policy stays with RIRs" stance
-- Since the posted -02 (unsubmitted; will go out as -03): the Dead CA revocation period (60-90 days) is now counted from the last time a current manifest and CRL were retrieved and validated, matching APNIC prop-166 and RIPE 2025-02, instead of from the first contact attempt
+- -03 (posted 16 December 2026): the Dead CA revocation period (60-90 days) is now counted from the last time a current manifest and CRL were retrieved and validated, matching APNIC prop-166 and RIPE 2025-02, instead of from the first contact attempt
 - APNIC prop-166 reached consensus at APNIC 60 (11 September 2025) and was endorsed by the APNIC EC on 4 December 2025. Technical implementation was complete on 11 February 2026, pending CPS and RPKI Terms and Conditions updates. It removes a delegated CA whose current manifest and CRL cannot be validated for more than 60 days, after warning emails to its known contacts. This draft cites it as adopted precedent rather than a pending proposal
 - RIPE 2025-02 was accepted on 15 October 2025 and published as ripe-847. It revokes a delegated CA after three months without a valid manifest and CRL; the RIPE NCC's impact analysis applies this as 90 days
 - Comprehensive operational framework covering multiple CA pathologies
