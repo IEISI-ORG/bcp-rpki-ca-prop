@@ -4,12 +4,12 @@
 
 SIDR Operations                                           T. C. Sweetser
 Internet-Draft                                                     IEISI
-Intended status: Best Current Practice                 14 September 2026
-Expires: 18 March 2027
+Intended status: Best Current Practice                  16 December 2026
+Expires: 19 June 2027
 
 
   Operational Guidelines for RPKI Delegated Certification Authorities
-                     draft-sweetser-bcp-rpki-ca-02
+                     draft-sweetser-bcp-rpki-ca-03
 
 Abstract
 
@@ -37,7 +37,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 18 March 2027.
+   This Internet-Draft will expire on 19 June 2027.
 
 Copyright Notice
 
@@ -53,9 +53,9 @@ Copyright Notice
 
 
 
-Sweetser                  Expires 18 March 2027                 [Page 1]
+Sweetser                  Expires 19 June 2027                  [Page 1]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Sweetser                  Expires 18 March 2027                 [Page 2]
+Sweetser                  Expires 19 June 2027                  [Page 2]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
      7.1.  Pre-Delegation Requirements . . . . . . . . . . . . . . .  15
@@ -165,9 +165,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                 [Page 3]
+Sweetser                  Expires 19 June 2027                  [Page 3]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    This document establishes operational guidelines for both delegated
@@ -221,9 +221,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                 [Page 4]
+Sweetser                  Expires 19 June 2027                  [Page 4]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    Publication Point: A repository location where RPKI objects
@@ -277,9 +277,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                 [Page 5]
+Sweetser                  Expires 19 June 2027                  [Page 5]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    Partial Failures: Delegated CAs may have some publication endpoints
@@ -333,9 +333,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                 [Page 6]
+Sweetser                  Expires 19 June 2027                  [Page 6]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
 4.1.  Availability and Reliability Standards
@@ -389,9 +389,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                 [Page 7]
+Sweetser                  Expires 19 June 2027                  [Page 7]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    *  CA operators MUST publish new manifests at regular intervals,
@@ -445,9 +445,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                 [Page 8]
+Sweetser                  Expires 19 June 2027                  [Page 8]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    *  CA operators MUST maintain audit logs of all certificate
@@ -501,9 +501,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                 [Page 9]
+Sweetser                  Expires 19 June 2027                  [Page 9]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    *  CA operators MUST implement graceful degradation procedures rather
@@ -557,9 +557,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 10]
+Sweetser                  Expires 19 June 2027                 [Page 10]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    *  No current manifest and CRL could be retrieved and validated for
@@ -613,9 +613,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 11]
+Sweetser                  Expires 19 June 2027                 [Page 11]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
 5.3.2.  Monitoring and Remediation
@@ -669,9 +669,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 12]
+Sweetser                  Expires 19 June 2027                 [Page 12]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
 6.2.  CA Operator Self-Monitoring
@@ -725,9 +725,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 13]
+Sweetser                  Expires 19 June 2027                 [Page 13]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
 6.3.1.  Monitoring Scope
@@ -781,9 +781,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 14]
+Sweetser                  Expires 19 June 2027                 [Page 14]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
 6.4.2.  Community Reporting
@@ -837,9 +837,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 15]
+Sweetser                  Expires 19 June 2027                 [Page 15]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
 7.2.1.  Operational Disciplines:
@@ -893,9 +893,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 16]
+Sweetser                  Expires 19 June 2027                 [Page 16]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
 7.3.2.  Migration Support
@@ -949,9 +949,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 17]
+Sweetser                  Expires 19 June 2027                 [Page 17]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
 8.1.3.  Documentation and Communication
@@ -1005,9 +1005,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 18]
+Sweetser                  Expires 19 June 2027                 [Page 18]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    Phase 2: Implement basic operational standards
@@ -1061,9 +1061,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 19]
+Sweetser                  Expires 19 June 2027                 [Page 19]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    *  Monitoring systems SHOULD provide standard APIs for integration
@@ -1117,9 +1117,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 20]
+Sweetser                  Expires 19 June 2027                 [Page 20]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
       the cache lifetime of RRDP notification files short relative to
@@ -1173,9 +1173,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 21]
+Sweetser                  Expires 19 June 2027                 [Page 21]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    [APNIC-PROP166]
@@ -1229,9 +1229,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 22]
+Sweetser                  Expires 19 June 2027                 [Page 22]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    [RFC3647]  Chokhani, S., Ford, W., Sabett, R., Merrill, C., and S.
@@ -1285,9 +1285,9 @@ Internet-Draft      Guidelines for RPKI CA Operators      September 2026
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 23]
+Sweetser                  Expires 19 June 2027                 [Page 23]
 
-Internet-Draft      Guidelines for RPKI CA Operators      September 2026
+Internet-Draft      Guidelines for RPKI CA Operators       December 2026
 
 
    [RFC8182]  Bruijnzeels, T., Muravskiy, O., Weber, B., and R. Austein,
@@ -1341,4 +1341,4 @@ Author's Address
 
 
 
-Sweetser                  Expires 18 March 2027                [Page 24]
+Sweetser                  Expires 19 June 2027                 [Page 24]

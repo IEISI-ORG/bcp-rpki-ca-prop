@@ -6,11 +6,11 @@ area = "Internet"
 workgroup = "SIDR Operations"
 submissiontype = "IETF"
 keyword = ["RPKI","BGP","routing security","certificate authority","operations"]
-date = 2026-09-14T00:00:00Z
+date = 2026-12-16T00:00:00Z
 
 [seriesInfo]
 name = "Internet-Draft"
-value = "draft-sweetser-bcp-rpki-ca-02"
+value = "draft-sweetser-bcp-rpki-ca-03"
 stream = "IETF"
 status = "bcp"
 
