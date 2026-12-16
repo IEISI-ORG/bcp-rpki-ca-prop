@@ -9,7 +9,7 @@
 <meta content="
        This document provides operational guidelines for Resource Public Key Infrastructure (RPKI) delegated Certification Authorities (CAs) and registry operators managing such delegations. It addresses common operational issues including CA availability problems, publication quality issues, and lifecycle management. The guidelines aim to improve the overall health and efficiency of the RPKI ecosystem by establishing best practices for CA operations and delegation management. 
     " name="description">
-<meta content="xml2rfc 3.20.0" name="generator">
+<meta content="xml2rfc 3.30.2" name="generator">
 <meta content="RPKI" name="keyword">
 <meta content="BGP" name="keyword">
 <meta content="routing security" name="keyword">
@@ -17,20 +17,19 @@
 <meta content="operations" name="keyword">
 <meta content="draft-sweetser-bcp-rpki-ca-02" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.20.0
-    Python 3.12.3
-    ConfigArgParse 1.7
-    google-i18n-address 2.4.0
-    intervaltree 3.0.2
-    Jinja2 3.1.2
-    lxml 5.2.1
-    platformdirs 4.11.7
-    pycountry 23.12.11
-    PyYAML 6.0.1
-    requests 2.31.0
-    setuptools 68.1.2
-    six 1.16.0
-    wcwidth 0.2.5
+  xml2rfc 3.30.2
+    Python 3.13.5
+    ConfigArgParse 1.7.1
+    google-i18n-address 3.1.1
+    intervaltree 3.1.0
+    Jinja2 3.1.6
+    lxml 6.0.2
+    platformdirs 4.4.0
+    pycountry 24.6.1
+    PyYAML 6.0.3
+    requests 2.32.3
+    setuptools 80.9.0
+    wcwidth 0.2.14
 -->
 <link href="draft-sweetser-bcp-rpki-ca-02.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -163,6 +162,12 @@ div {
 }
 svg {
   display: block;
+}
+@media print {
+  svg {
+    max-height: 850px;
+    max-width: 660px;
+  }
 }
 svg[font-family~="serif" i], svg [font-family~="serif" i] {
   font-family: var(--font-serif);
@@ -316,6 +321,9 @@ cite {
   text-align: right;
   font-style: italic;
 }
+.xref {
+  overflow-wrap: normal;
+}
 
 /* tables */
 table {
@@ -404,7 +412,7 @@ hr {
 /* Fix PDF info block run off issue */
 @media print {
   #identifiers dd {
-    float: none;
+    max-width: 100%;
   }
 }
 #identifiers .authors .author {
@@ -1080,7 +1088,7 @@ table {
 ol.type-a { list-style-type: lower-alpha; }
 ol.type-A { list-style-type: upper-alpha; }
 ol.type-i { list-style-type: lower-roman; }
-ol.type-I { list-style-type: lower-roman; }
+ol.type-I { list-style-type: upper-roman; }
 /* Apply the print table and row borders in general, on request from the RPC,
 and increase the contrast between border and odd row background slightly */
 table {
@@ -1160,7 +1168,7 @@ section .olCompact {
 tt, code {
   background-color: transparent;
 }
-p tt, p code, li tt, li code {
+p tt, p code, li tt, li code, dt tt, dt code {
   background-color: #f8f8f8;
 }
 /* Tweak the pre margin -- 0px doesn't come out well */
@@ -1183,6 +1191,7 @@ dl > dd > dl {
 /* This should match the element list in writer.text.TextWriter.render_dl() */
 dd > div.artwork:first-child,
 dd > aside:first-child,
+dd > blockquote:first-child,
 dd > figure:first-child,
 dd > ol:first-child,
 dd > div.sourcecode:first-child,
@@ -1207,7 +1216,6 @@ li > p:last-of-type:only-child {
 <script type="application/javascript">async function addMetadata(){try{const e=document.styleSheets[0].cssRules;for(let t=0;t<e.length;t++)if(/#identifiers/.exec(e[t].selectorText)){const a=e[t].cssText.replace("#identifiers","#external-updates");document.styleSheets[0].insertRule(a,document.styleSheets[0].cssRules.length)}}catch(e){console.log(e)}const e=document.getElementById("external-metadata");if(e)try{var t,a="",o=function(e){const t=document.getElementsByTagName("meta");for(let a=0;a<t.length;a++)if(t[a].getAttribute("name")===e)return t[a].getAttribute("content");return""}("rfc.number");if(o){t="https://www.rfc-editor.org/rfc/rfc"+o+".json";try{const e=await fetch(t);a=await e.json()}catch(e){t=document.URL.indexOf("html")>=0?document.URL.replace(/html$/,"json"):document.URL+".json";const o=await fetch(t);a=await o.json()}}if(!a)return;e.style.display="block";const s="",d="https://datatracker.ietf.org/doc",n="https://datatracker.ietf.org/ipr/search",c="https://www.rfc-editor.org/info",l=a.doc_id.toLowerCase(),i=a.doc_id.slice(0,3).toLowerCase(),f=a.doc_id.slice(3).replace(/^0+/,""),u={status:"Status",obsoletes:"Obsoletes",obsoleted_by:"Obsoleted By",updates:"Updates",updated_by:"Updated By",see_also:"See Also",errata_url:"Errata"};let h="<dl style='overflow:hidden' id='external-updates'>";["status","obsoletes","obsoleted_by","updates","updated_by","see_also","errata_url"].forEach(e=>{if("status"==e){a[e]=a[e].toLowerCase();var t=a[e].split(" "),o=t.length,w="",p=1;for(let e=0;e<o;e++)p<o?w=w+r(t[e])+" ":w+=r(t[e]),p++;a[e]=w}else if("obsoletes"==e||"obsoleted_by"==e||"updates"==e||"updated_by"==e){var g,m="",b=1;g=a[e].length;for(let t=0;t<g;t++)a[e][t]&&(a[e][t]=String(a[e][t]).toLowerCase(),m=b<g?m+"<a href='"+s+"/rfc/".concat(a[e][t])+"'>"+a[e][t].slice(3)+"</a>, ":m+"<a href='"+s+"/rfc/".concat(a[e][t])+"'>"+a[e][t].slice(3)+"</a>",b++);a[e]=m}else if("see_also"==e){var y,L="",C=1;y=a[e].length;for(let t=0;t<y;t++)if(a[e][t]){a[e][t]=String(a[e][t]);var _=a[e][t].slice(0,3),v=a[e][t].slice(3).replace(/^0+/,"");L=C<y?"RFC"!=_?L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+_+" "+v+"</a>, ":L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+v+"</a>, ":"RFC"!=_?L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+_+" "+v+"</a>":L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+v+"</a>",C++}a[e]=L}else if("errata_url"==e){var R="";R=a[e]?R+"<a href='"+a[e]+"'>Errata exist</a> | <a href='"+d+"/"+l+"'>Datatracker</a>| <a href='"+n+"/?"+i+"="+f+"&submit="+i+"'>IPR</a> | <a href='"+c+"/"+l+"'>Info page</a>":"<a href='"+d+"/"+l+"'>Datatracker</a> | <a href='"+n+"/?"+i+"="+f+"&submit="+i+"'>IPR</a> | <a href='"+c+"/"+l+"'>Info page</a>",a[e]=R}""!=a[e]?"Errata"==u[e]?h+=`<dt>More info:</dt><dd>${a[e]}</dd>`:h+=`<dt>${u[e]}:</dt><dd>${a[e]}</dd>`:"Errata"==u[e]&&(h+=`<dt>More info:</dt><dd>${a[e]}</dd>`)}),h+="</dl>",e.innerHTML=h}catch(e){console.log(e)}else console.log("Could not locate metadata <div> element");function r(e){return e.charAt(0).toUpperCase()+e.slice(1)}}window.removeEventListener("load",addMetadata),window.addEventListener("load",addMetadata);</script>
 </head>
 <body class="xml2rfc">
-<script src="metadata.min.js"></script>
 <table class="ears">
 <thead><tr>
 <td class="left">Internet-Draft</td>
@@ -1394,35 +1402,38 @@ li > p:last-of-type:only-child {
             <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-monitoring-and-alerting-fra" class="internal xref">Monitoring and Alerting Framework</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1">
-                <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-ca-operator-self-monitoring" class="internal xref">CA Operator Self-Monitoring</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1.2.1">
-                    <p id="section-toc.1-1.6.2.1.2.1.1"><a href="#section-6.1.1" class="auto internal xref">6.1.1</a>.  <a href="#name-required-monitoring-metrics" class="internal xref">Required Monitoring Metrics</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1.2.2">
-                    <p id="section-toc.1-1.6.2.1.2.2.1"><a href="#section-6.1.2" class="auto internal xref">6.1.2</a>.  <a href="#name-alerting-requirements" class="internal xref">Alerting Requirements</a></p>
-</li>
-                </ul>
+                <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-core-health-indicators" class="internal xref">Core Health Indicators</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2">
-                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-registry-operator-monitorin" class="internal xref">Registry Operator Monitoring</a></p>
+                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-ca-operator-self-monitoring" class="internal xref">CA Operator Self-Monitoring</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.1">
-                    <p id="section-toc.1-1.6.2.2.2.1.1"><a href="#section-6.2.1" class="auto internal xref">6.2.1</a>.  <a href="#name-monitoring-scope" class="internal xref">Monitoring Scope</a></p>
+                    <p id="section-toc.1-1.6.2.2.2.1.1"><a href="#section-6.2.1" class="auto internal xref">6.2.1</a>.  <a href="#name-required-monitoring-metrics" class="internal xref">Required Monitoring Metrics</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.2">
-                    <p id="section-toc.1-1.6.2.2.2.2.1"><a href="#section-6.2.2" class="auto internal xref">6.2.2</a>.  <a href="#name-automated-detection" class="internal xref">Automated Detection</a></p>
+                    <p id="section-toc.1-1.6.2.2.2.2.1"><a href="#section-6.2.2" class="auto internal xref">6.2.2</a>.  <a href="#name-alerting-requirements" class="internal xref">Alerting Requirements</a></p>
 </li>
                 </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3">
-                <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name-validator-side-monitoring" class="internal xref">Validator-side Monitoring</a></p>
+                <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name-registry-operator-monitorin" class="internal xref">Registry Operator Monitoring</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.1">
-                    <p id="section-toc.1-1.6.2.3.2.1.1"><a href="#section-6.3.1" class="auto internal xref">6.3.1</a>.  <a href="#name-recommended-metrics" class="internal xref">Recommended Metrics</a></p>
+                    <p id="section-toc.1-1.6.2.3.2.1.1"><a href="#section-6.3.1" class="auto internal xref">6.3.1</a>.  <a href="#name-monitoring-scope" class="internal xref">Monitoring Scope</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.2">
-                    <p id="section-toc.1-1.6.2.3.2.2.1"><a href="#section-6.3.2" class="auto internal xref">6.3.2</a>.  <a href="#name-community-reporting" class="internal xref">Community Reporting</a></p>
+                    <p id="section-toc.1-1.6.2.3.2.2.1"><a href="#section-6.3.2" class="auto internal xref">6.3.2</a>.  <a href="#name-automated-detection" class="internal xref">Automated Detection</a></p>
+</li>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.4">
+                <p id="section-toc.1-1.6.2.4.1"><a href="#section-6.4" class="auto internal xref">6.4</a>.  <a href="#name-validator-side-monitoring" class="internal xref">Validator-side Monitoring</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.4.2.1">
+                    <p id="section-toc.1-1.6.2.4.2.1.1"><a href="#section-6.4.1" class="auto internal xref">6.4.1</a>.  <a href="#name-recommended-metrics" class="internal xref">Recommended Metrics</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.4.2.2">
+                    <p id="section-toc.1-1.6.2.4.2.2.1"><a href="#section-6.4.2" class="auto internal xref">6.4.2</a>.  <a href="#name-community-reporting" class="internal xref">Community Reporting</a></p>
 </li>
                 </ul>
 </li>
@@ -1545,8 +1556,9 @@ li > p:last-of-type:only-child {
 <p id="section-1-1">The Resource Public Key Infrastructure (RPKI) <span>[<a href="#RFC6480" class="cite xref">RFC6480</a>]</span> provides a framework for securing Internet routing through cryptographic attestation of IP address and AS number allocations. Regional Internet Registries (RIRs) and National Internet Registries (NIRs) may delegate RPKI certification authority (CA) operations to resource holders, allowing them to manage their own certificate issuance and publication.<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">While RPKI delegation provides operational flexibility and autonomy for resource holders, it also introduces potential failure modes that can negatively impact the broader RPKI ecosystem. Poorly operated delegated CAs can cause significant resource waste for RPKI validators, degrade overall system performance, and undermine confidence in RPKI deployment.<a href="#section-1-2" class="pilcrow">¶</a></p>
 <p id="section-1-3">This document establishes operational guidelines for both delegated CA operators and registry operators managing such delegations. The guidelines address common operational issues including CA availability problems, publication inconsistencies, and lifecycle management challenges.<a href="#section-1-3" class="pilcrow">¶</a></p>
-<p id="section-1-4">The recommendations in this document are based on operational experience from RPKI deployments worldwide and analysis of problematic CA behaviors observed in production systems.<a href="#section-1-4" class="pilcrow">¶</a></p>
-<p id="section-1-5">Readers unfamiliar with RPKI repository mechanics may wish to consult <span>[<a href="#RFC6481" class="cite xref">RFC6481</a>]</span> and <span>[<a href="#RFC6489" class="cite xref">RFC6489</a>]</span> for repository content structure, directory naming, and key rollover requirements, and <span>[<a href="#RFC8182" class="cite xref">RFC8182</a>]</span> for the RPKI Repository Delta Protocol (RRDP), an efficient alternative to rsync <span>[<a href="#RFC5781" class="cite xref">RFC5781</a>]</span> supporting caching and CDN deployment. <span>[<a href="#CURE-NDSS24" class="cite xref">CURE-NDSS24</a>]</span> provides statistical and security analysis of RPKI validator performance, with accompanying code at <span>[<a href="#RP-CURE" class="cite xref">RP-CURE</a>]</span>.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-4">This document is complementary to <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>, which addresses the operation of RFC 8181 publication engines and their RRDP and rsync repositories. This document instead addresses the lifecycle management of delegated CAs and the oversight responsibilities of registry operators; where the two overlap on publication-engine mechanics, this document defers to that one.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-5">The recommendations in this document are based on operational experience from RPKI deployments worldwide and analysis of problematic CA behaviors observed in production systems.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-6">Readers unfamiliar with RPKI repository mechanics may wish to consult <span>[<a href="#RFC6481" class="cite xref">RFC6481</a>]</span> and <span>[<a href="#RFC6489" class="cite xref">RFC6489</a>]</span> for repository content structure, directory naming, and key rollover requirements, and <span>[<a href="#RFC8182" class="cite xref">RFC8182</a>]</span> for the RPKI Repository Delta Protocol (RRDP), an efficient alternative to rsync <span>[<a href="#RFC5781" class="cite xref">RFC5781</a>]</span> supporting caching and CDN deployment. <span>[<a href="#CURE-NDSS24" class="cite xref">CURE-NDSS24</a>]</span> provides statistical and security analysis of RPKI validator performance, with accompanying code at <span>[<a href="#RP-CURE" class="cite xref">RP-CURE</a>]</span>.<a href="#section-1-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="terminology">
@@ -1620,7 +1632,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
         <h3 id="name-availability-and-reliabilit">
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-availability-and-reliabilit" class="section-name selfRef">Availability and Reliability Standards</a>
         </h3>
-<p id="section-4.1-1">Delegated CA operators <span class="bcp14">MUST</span> implement robust infrastructure to ensure reliable service delivery. <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> establishes that the publication engine itself <span class="bcp14">MUST</span> be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-1">A delegated CA's objects are usable only while relying parties can fetch them. Sections 3.2 and 5.4 of <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> call for both the CA-facing publication engine and the public-facing repository to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
 <div id="availability-requirements">
 <section id="section-4.1.1">
           <h4 id="name-availability-requirements">
@@ -1629,11 +1641,11 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 <ul class="compact">
 <li class="compact" id="section-4.1.1-1.1">CA operators <span class="bcp14">SHOULD</span> maintain high availability (for example, greater than 99.5%) for all publication points over any 30-day period; specific availability targets and their enforcement are a registry-operator policy decision.<a href="#section-4.1.1-1.1" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-4.1.1-1.2">CA operators <span class="bcp14">MUST</span> implement redundant publication infrastructure with automatic failover capabilities.<a href="#section-4.1.1-1.2" class="pilcrow">¶</a>
+            <li class="compact" id="section-4.1.1-1.2">CA operators <span class="bcp14">SHOULD</span> implement redundant publication infrastructure with automatic failover capabilities; the appropriate degree of redundancy depends on operator scale and is a registry-operator policy decision rather than a global mandate.<a href="#section-4.1.1-1.2" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-4.1.1-1.3">CA operators <span class="bcp14">MUST</span> provide multiple publication endpoints with geographic diversity to minimize single points of failure.<a href="#section-4.1.1-1.3" class="pilcrow">¶</a>
+            <li class="compact" id="section-4.1.1-1.3">CA operators <span class="bcp14">SHOULD</span> provide multiple publication endpoints with geographic diversity to minimize single points of failure, where operator scale and resources make this practical.<a href="#section-4.1.1-1.3" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-4.1.1-1.4">CA operators <span class="bcp14">MUST</span> implement comprehensive monitoring with automated alerting for all critical infrastructure components.<a href="#section-4.1.1-1.4" class="pilcrow">¶</a>
+            <li class="compact" id="section-4.1.1-1.4">CA operators <span class="bcp14">MUST</span> monitor every publication point they operate, over both rsync and RRDP, and <span class="bcp14">MUST</span> raise an automated alert when any of them fails; <a href="#ca-operator-self-monitoring" class="auto internal xref">Section 6.2</a> specifies the metrics and alert conditions.<a href="#section-4.1.1-1.4" class="pilcrow">¶</a>
 </li>
           </ul>
 </section>
@@ -1686,7 +1698,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 <a href="#section-4.2.2" class="section-number selfRef">4.2.2. </a><a href="#name-publication-practices" class="section-name selfRef">Publication Practices</a>
           </h4>
 <ul class="compact">
-<li class="compact" id="section-4.2.2-1.1">CA operators <span class="bcp14">MUST</span> implement atomic publication updates to prevent temporary inconsistencies between manifests and published objects, consistent with the RRDP publication ordering required by <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>.<a href="#section-4.2.2-1.1" class="pilcrow">¶</a>
+<li class="compact" id="section-4.2.2-1.1">CA operators <span class="bcp14">MUST</span> submit each set of related changes (for example, new objects together with the manifest and CRL that list them) in a single multi-element query to the publication server <span>[<a href="#RFC8181" class="cite xref">RFC8181</a>]</span>, as described in Section 3.4 of <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>, to prevent temporary inconsistencies between manifests and published objects. Making those changes visible to relying parties in a consistent order is the publication service's responsibility (Section 5.9.1 of <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>).<a href="#section-4.2.2-1.1" class="pilcrow">¶</a>
 </li>
             <li class="compact" id="section-4.2.2-1.2">CA operators <span class="bcp14">MUST</span> maintain consistent object naming and URI structure throughout the CA's operational lifetime.<a href="#section-4.2.2-1.2" class="pilcrow">¶</a>
 </li>
@@ -1718,6 +1730,8 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
             <li class="compact" id="section-4.3.1-1.3">CA operators <span class="bcp14">MUST</span> maintain audit logs of all certificate operations; retention <span class="bcp14">SHOULD</span> be at least two years, subject to any longer period set by registry or jurisdictional requirements.<a href="#section-4.3.1-1.3" class="pilcrow">¶</a>
 </li>
             <li class="compact" id="section-4.3.1-1.4">CA operators <span class="bcp14">MUST</span> synchronize time (NTP) across all infrastructure components; stratum 2 or better accuracy is <span class="bcp14">RECOMMENDED</span>.<a href="#section-4.3.1-1.4" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-4.3.1-1.5">CA operators using GPS-derived time sources <span class="bcp14">SHOULD</span> keep receiver hardware and firmware current to correctly handle the GPS week-number rollover, which recurs approximately every 19.6 years (a 1024-week cycle) and can cause outdated receivers to report an incorrect date.<a href="#section-4.3.1-1.5" class="pilcrow">¶</a>
 </li>
           </ul>
 </section>
@@ -1782,12 +1796,22 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 </li>
           </ul>
 <p id="section-5.1.1-5">Registry Operator Flapping Detection:<a href="#section-5.1.1-5" class="pilcrow">¶</a></p>
-<ul class="compact">
-<li class="compact" id="section-5.1.1-6.1">Registry operators <span class="bcp14">SHOULD</span> implement automated flapping detection algorithms monitoring CA state changes over time.<a href="#section-5.1.1-6.1" class="pilcrow">¶</a>
+<ul class="normal">
+<li class="normal" id="section-5.1.1-6.1">Registry operators <span class="bcp14">SHOULD</span> implement automated flapping detection algorithms monitoring CA state changes over time.<a href="#section-5.1.1-6.1" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-5.1.1-6.2">Registry operators <span class="bcp14">SHOULD</span> apply progressive operational restrictions for CAs exhibiting flapping behavior.<a href="#section-5.1.1-6.2" class="pilcrow">¶</a>
+            <li class="normal" id="section-5.1.1-6.2">
+              <p id="section-5.1.1-6.2.1">Registry operators <span class="bcp14">SHOULD</span> apply progressive operational restrictions to a CA whose flapping persists after steps 1 to 3 of <a href="#enforcement-escalation" class="auto internal xref">Section 8.1.2</a>. Each restriction is subject to the registry's published policy and to the services the registry offers, and each is applied only if the previous one has not stopped the flapping:<a href="#section-5.1.1-6.2.1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-5.1.1-6.2.2">
+<li id="section-5.1.1-6.2.2.1">Listing the CA's status in the registry's public operational reporting, as in step 4 of <a href="#enforcement-escalation" class="auto internal xref">Section 8.1.2</a>.<a href="#section-5.1.1-6.2.2.1" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-5.1.1-6.3">Registry operators <span class="bcp14">SHOULD</span> require stabilization periods before allowing re-delegation after revocation due to flapping.<a href="#section-5.1.1-6.3" class="pilcrow">¶</a>
+                <li id="section-5.1.1-6.2.2.2">Offering to move the resource holder to the registry's hosted CA service. The resource holder may decline.<a href="#section-5.1.1-6.2.2.2" class="pilcrow">¶</a>
+</li>
+                <li id="section-5.1.1-6.2.2.3">Requiring, as a condition of continued certification, that the CA publish through the registry's publication service <span>[<a href="#RFC8181" class="cite xref">RFC8181</a>]</span>. The CA keeps its keys and its own issuance; only the repository moves. Section 5.4 of <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> recommends this arrangement for small repositories that serve a single CA.<a href="#section-5.1.1-6.2.2.3" class="pilcrow">¶</a>
+</li>
+              </ol>
+</li>
+            <li class="normal" id="section-5.1.1-6.3">
+              <p id="section-5.1.1-6.3.1">Registry operators <span class="bcp14">SHOULD</span> require a period of stable operation before lifting restrictions applied under the previous item. Flapping alone is not grounds for revocation: a flapping CA still makes a current manifest and CRL available at intervals, so it does not meet the revocation condition in <a href="#dead-ca-management" class="auto internal xref">Section 5.2</a>.<a href="#section-5.1.1-6.3.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -1805,11 +1829,17 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
           <h4 id="name-detection-criteria">
 <a href="#section-5.2.1" class="section-number selfRef">5.2.1. </a><a href="#name-detection-criteria" class="section-name selfRef">Detection Criteria</a>
           </h4>
-<p id="section-5.2.1-1">A CA <span class="bcp14">SHOULD</span> be considered persistently non-functional if:
-   - Valid manifest and CRL cannot be retrieved for more than 60 days (equivalent to an Update Freshness value, as defined in <span>[<a href="#I-D.fu-sidrops-rpki-repositories-monitoring" class="cite xref">I-D.fu-sidrops-rpki-repositories-monitoring</a>]</span>, exceeding this threshold)
-   - Multiple publication points are consistently unreachable
-   - Published objects consistently fail validation
-   - No response to operational communications for extended periods<a href="#section-5.2.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.2.1-1">A CA <span class="bcp14">SHOULD</span> be considered persistently non-functional if:<a href="#section-5.2.1-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-5.2.1-2.1">No current manifest and CRL could be retrieved and validated for more than 60 days, counted from the last successful retrieval and validation. This measures how long no valid, current manifest and CRL have been available. It differs from the Update Freshness metric of <span>[<a href="#I-D.fu-sidrops-rpki-repositories-monitoring" class="cite xref">I-D.fu-sidrops-rpki-repositories-monitoring</a>]</span>, which measures time since the last observed repository update and does not consider whether the published manifest and CRL are valid.<a href="#section-5.2.1-2.1" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-5.2.1-2.2">Multiple publication points are consistently unreachable<a href="#section-5.2.1-2.2" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-5.2.1-2.3">Published objects consistently fail validation<a href="#section-5.2.1-2.3" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-5.2.1-2.4">No response to operational communications for extended periods<a href="#section-5.2.1-2.4" class="pilcrow">¶</a>
+</li>
+          </ul>
 </section>
 </div>
 <div id="registry-operator-actions">
@@ -1822,7 +1852,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 </li>
             <li class="compact" id="section-5.2.2-1.2">Registry operators <span class="bcp14">MUST</span> make reasonable efforts to contact CA operators before taking revocation actions.<a href="#section-5.2.2-1.2" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-5.2.2-1.3">Registry operators <span class="bcp14">SHOULD</span> revoke delegations for CAs that remain non-functional for more than 60-90 days after initial contact attempts; adopted regional practice varies within this range, for example 60 days under <span>[<a href="#APNIC-PROP166" class="cite xref">APNIC-PROP166</a>]</span> and 90 days under <span>[<a href="#RIPE-2025-02" class="cite xref">RIPE-2025-02</a>]</span>.<a href="#section-5.2.2-1.3" class="pilcrow">¶</a>
+            <li class="compact" id="section-5.2.2-1.3">Registry operators <span class="bcp14">SHOULD</span> revoke the delegation of a CA whose current manifest and CRL could not be retrieved and validated for more than 60-90 days. The period is counted from the last time a current manifest and CRL were retrieved and validated, not from the first contact attempt, so the contact required above takes place within it. Adopted regional practice varies within this range: two months under <span>[<a href="#APNIC-PROP166" class="cite xref">APNIC-PROP166</a>]</span>, which APNIC applies as 60 days, and three months under <span>[<a href="#RIPE-2025-02" class="cite xref">RIPE-2025-02</a>]</span>, which the RIPE NCC's impact analysis applies as 90 days.<a href="#section-5.2.2-1.3" class="pilcrow">¶</a>
 </li>
             <li class="compact" id="section-5.2.2-1.4">Registry operators <span class="bcp14">MUST</span> provide clear communication about revocation policies and procedures to CA operators.<a href="#section-5.2.2-1.4" class="pilcrow">¶</a>
 </li>
@@ -1836,7 +1866,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
         <h3 id="name-performance-issues">
 <a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-performance-issues" class="section-name selfRef">Performance Issues</a>
         </h3>
-<p id="section-5.3-1">CA operators <span class="bcp14">MUST</span> ensure their infrastructure provides adequate performance for the global validator ecosystem. <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> requires the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.3-1">A slow publication point delays every relying party that fetches from it, and timeouts can cause relying parties to fall back to stale cached data. <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span> calls for the publication service to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
 <div id="performance-standards">
 <section id="section-5.3.1">
           <h4 id="name-performance-standards">
@@ -1861,13 +1891,16 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
           </h4>
 <ul class="normal">
 <li class="normal" id="section-5.3.2-1.1">
-              <p id="section-5.3.2-1.1.1">CA operators <span class="bcp14">MUST</span> monitor response times and error rates continuously; round-trip tracking of expected versus observed re-issued objects, as described in <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>, is a <span class="bcp14">RECOMMENDED</span> technique.<a href="#section-5.3.2-1.1.1" class="pilcrow">¶</a></p>
+              <p id="section-5.3.2-1.1.1">CA operators <span class="bcp14">MUST</span> measure the response time and error rate of each publication point at least once per hour, the refresh interval commonly used by relying parties, and <span class="bcp14">SHOULD</span> measure at least every 15 minutes so that flapping shorter than one hour (see <a href="#flapping-ca-detection-and-mitigation" class="auto internal xref">Section 5.1</a>) is detectable.<a href="#section-5.3.2-1.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-5.3.2-1.2">
-              <p id="section-5.3.2-1.2.1">CA operators <span class="bcp14">SHOULD</span> implement automated alerting for performance degradation.<a href="#section-5.3.2-1.2.1" class="pilcrow">¶</a></p>
+              <p id="section-5.3.2-1.2.1">CA operators <span class="bcp14">SHOULD</span> also measure publication latency, the time from submitting an object to its appearance in the public repository, by tracking the expected and observed appearance of re-issued objects as described in Section 3.2 of <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span>.<a href="#section-5.3.2-1.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-5.3.2-1.3">
-              <p id="section-5.3.2-1.3.1">CA operators <span class="bcp14">MUST</span> have procedures for rapid response to performance issues.<a href="#section-5.3.2-1.3.1" class="pilcrow">¶</a></p>
+              <p id="section-5.3.2-1.3.1">CA operators <span class="bcp14">SHOULD</span> implement automated alerting for performance degradation.<a href="#section-5.3.2-1.3.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-5.3.2-1.4">
+              <p id="section-5.3.2-1.4.1">CA operators <span class="bcp14">MUST</span> maintain a documented procedure for responding to performance alerts that names an on-call contact and a target time to begin remediation. A target of one hour is <span class="bcp14">RECOMMENDED</span>, matching the hot-standby takeover time in <a href="#availability-and-reliability-standards" class="auto internal xref">Section 4.1</a>.<a href="#section-5.3.2-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -1881,58 +1914,79 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
       <h2 id="name-monitoring-and-alerting-fra">
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-monitoring-and-alerting-fra" class="section-name selfRef">Monitoring and Alerting Framework</a>
       </h2>
-<div id="ca-operator-self-monitoring">
+<div id="core-health-indicators">
 <section id="section-6.1">
-        <h3 id="name-ca-operator-self-monitoring">
-<a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-ca-operator-self-monitoring" class="section-name selfRef">CA Operator Self-Monitoring</a>
+        <h3 id="name-core-health-indicators">
+<a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-core-health-indicators" class="section-name selfRef">Core Health Indicators</a>
         </h3>
-<p id="section-6.1-1">Delegated CA operators <span class="bcp14">MUST</span> implement comprehensive monitoring of their infrastructure and operations.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.1-1">The monitoring guidance in this section is built around a common set of externally-observable health indicators, consistent with metrics formalized in documents such as <span>[<a href="#I-D.fu-sidrops-rpki-repositories-monitoring" class="cite xref">I-D.fu-sidrops-rpki-repositories-monitoring</a>]</span>:<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-6.1-2.1">Publication point reachability and response time<a href="#section-6.1-2.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-2.2">Manifest freshness relative to its validity window<a href="#section-6.1-2.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-2.3">Frequency and duration of unreachable states, and repeated transitions between reachable and unreachable states (see <a href="#flapping-ca-detection-and-mitigation" class="auto internal xref">Section 5.1</a>)<a href="#section-6.1-2.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-2.4">Object and manifest consistency: referenced objects present, hashes valid, no orphaned or missing objects<a href="#section-6.1-2.4" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-2.5">Validator-side fetch failures and the resource impact they impose on relying parties<a href="#section-6.1-2.5" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-6.1-3">CA operators, registry operators, and validator operators each observe these indicators from a different vantage point. The following subsections specify what each <span class="bcp14">MUST</span> or <span class="bcp14">SHOULD</span> monitor and act on.<a href="#section-6.1-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="ca-operator-self-monitoring">
+<section id="section-6.2">
+        <h3 id="name-ca-operator-self-monitoring">
+<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-ca-operator-self-monitoring" class="section-name selfRef">CA Operator Self-Monitoring</a>
+        </h3>
+<p id="section-6.2-1">Delegated CA operators <span class="bcp14">MUST</span> implement comprehensive monitoring of their infrastructure and operations, covering the indicators in <a href="#core-health-indicators" class="auto internal xref">Section 6.1</a> from the CA's own vantage point.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
 <div id="required-monitoring-metrics">
-<section id="section-6.1.1">
+<section id="section-6.2.1">
           <h4 id="name-required-monitoring-metrics">
-<a href="#section-6.1.1" class="section-number selfRef">6.1.1. </a><a href="#name-required-monitoring-metrics" class="section-name selfRef">Required Monitoring Metrics</a>
+<a href="#section-6.2.1" class="section-number selfRef">6.2.1. </a><a href="#name-required-monitoring-metrics" class="section-name selfRef">Required Monitoring Metrics</a>
           </h4>
 <ul class="compact">
-<li class="compact" id="section-6.1.1-1.1">Publication point availability and response time from multiple geographic locations, per the monitoring guidance in <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span><a href="#section-6.1.1-1.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.2.1-1.1">Publication point availability and response time from multiple geographic locations, including from outside the operator's own network, for example with a canary relying party as described in Section 5.3 of <span>[<a href="#I-D.ietf-sidrops-publication-server-bcp" class="cite xref">I-D.ietf-sidrops-publication-server-bcp</a>]</span><a href="#section-6.2.1-1.1" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.1.1-1.2">Manifest freshness and validity period remaining<a href="#section-6.1.1-1.2" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.2.1-1.2">Manifest freshness and validity period remaining<a href="#section-6.2.1-1.2" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.1.1-1.3">Object count and repository size trends over time<a href="#section-6.1.1-1.3" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.2.1-1.3">Object count and repository size trends over time<a href="#section-6.2.1-1.3" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.1.1-1.4">Certificate expiration schedules and renewal status<a href="#section-6.1.1-1.4" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.2.1-1.4">Certificate expiration schedules and renewal status<a href="#section-6.2.1-1.4" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.1.1-1.5">Error rates and failure patterns across all services<a href="#section-6.1.1-1.5" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.2.1-1.5">Error rates and failure patterns across all services<a href="#section-6.2.1-1.5" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.1.1-1.6">Infrastructure resource utilization (CPU, memory, disk, network)<a href="#section-6.1.1-1.6" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.2.1-1.6">Infrastructure resource utilization (CPU, memory, disk, network)<a href="#section-6.2.1-1.6" class="pilcrow">¶</a>
 </li>
           </ul>
 </section>
 </div>
 <div id="alerting-requirements">
-<section id="section-6.1.2">
+<section id="section-6.2.2">
           <h4 id="name-alerting-requirements">
-<a href="#section-6.1.2" class="section-number selfRef">6.1.2. </a><a href="#name-alerting-requirements" class="section-name selfRef">Alerting Requirements</a>
+<a href="#section-6.2.2" class="section-number selfRef">6.2.2. </a><a href="#name-alerting-requirements" class="section-name selfRef">Alerting Requirements</a>
           </h4>
-<p id="section-6.1.2-1">CA operators <span class="bcp14">MUST</span> implement alerting for:<a href="#section-6.1.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-1">CA operators <span class="bcp14">MUST</span> implement alerting for:<a href="#section-6.2.2-1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-6.1.2-2.1">Publication point failures (immediate notification)<a href="#section-6.1.2-2.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.2.2-2.1">Publication point failures (immediate notification)<a href="#section-6.2.2-2.1" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.1.2-2.2">Manifest aging beyond an operator-defined threshold (commonly a few hours)<a href="#section-6.1.2-2.2" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.2.2-2.2">Manifest aging beyond an operator-defined threshold (commonly a few hours)<a href="#section-6.2.2-2.2" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.1.2-2.3">Certificate expiration warnings at multiple intervals before expiry (for example, 30, 7, and 1 days)<a href="#section-6.1.2-2.3" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.2.2-2.3">Certificate expiration warnings at multiple intervals before expiry (for example, 30, 7, and 1 days)<a href="#section-6.2.2-2.3" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.1.2-2.4">Anomalous traffic patterns or potential attacks<a href="#section-6.1.2-2.4" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.2.2-2.4">Anomalous traffic patterns or potential attacks<a href="#section-6.2.2-2.4" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.1.2-2.5">Infrastructure failures or resource exhaustion<a href="#section-6.1.2-2.5" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.2.2-2.5">Infrastructure failures or resource exhaustion<a href="#section-6.2.2-2.5" class="pilcrow">¶</a>
 </li>
           </ul>
-<p id="section-6.1.2-3">Monitoring Infrastructure:<a href="#section-6.1.2-3" class="pilcrow">¶</a></p>
+<p id="section-6.2.2-3">Monitoring Infrastructure:<a href="#section-6.2.2-3" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-6.1.2-4.1">CA operators <span class="bcp14">SHOULD</span> implement redundant monitoring systems to prevent single points of failure.<a href="#section-6.1.2-4.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.2.2-4.1">CA operators <span class="bcp14">SHOULD</span> implement redundant monitoring systems to prevent single points of failure.<a href="#section-6.2.2-4.1" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.1.2-4.2">CA operators <span class="bcp14">SHOULD</span> use external monitoring services to detect outages from validator perspectives.<a href="#section-6.1.2-4.2" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.2.2-4.2">CA operators <span class="bcp14">SHOULD</span> use external monitoring services to detect outages from validator perspectives.<a href="#section-6.2.2-4.2" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.1.2-4.3">CA operators <span class="bcp14">SHOULD</span> maintain historical monitoring data for trend analysis and capacity planning.<a href="#section-6.1.2-4.3" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.2.2-4.3">CA operators <span class="bcp14">SHOULD</span> maintain historical monitoring data for trend analysis and capacity planning.<a href="#section-6.2.2-4.3" class="pilcrow">¶</a>
 </li>
           </ul>
 </section>
@@ -1940,54 +1994,54 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 </section>
 </div>
 <div id="registry-operator-monitoring">
-<section id="section-6.2">
+<section id="section-6.3">
         <h3 id="name-registry-operator-monitorin">
-<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-registry-operator-monitorin" class="section-name selfRef">Registry Operator Monitoring</a>
+<a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-registry-operator-monitorin" class="section-name selfRef">Registry Operator Monitoring</a>
         </h3>
-<p id="section-6.2-1">Registry operators <span class="bcp14">MUST</span> implement monitoring systems to oversee all delegated CAs under their authority.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.3-1">Registry operators <span class="bcp14">MUST</span> implement monitoring systems to oversee all delegated CAs under their authority, covering the indicators in <a href="#core-health-indicators" class="auto internal xref">Section 6.1</a> aggregated across the delegated CA population.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
 <div id="monitoring-scope">
-<section id="section-6.2.1">
+<section id="section-6.3.1">
           <h4 id="name-monitoring-scope">
-<a href="#section-6.2.1" class="section-number selfRef">6.2.1. </a><a href="#name-monitoring-scope" class="section-name selfRef">Monitoring Scope</a>
+<a href="#section-6.3.1" class="section-number selfRef">6.3.1. </a><a href="#name-monitoring-scope" class="section-name selfRef">Monitoring Scope</a>
           </h4>
-<p id="section-6.2.1-1">Registry operators <span class="bcp14">MUST</span> monitor:<a href="#section-6.2.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.3.1-1">Registry operators <span class="bcp14">MUST</span> monitor:<a href="#section-6.3.1-1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-6.2.1-2.1">Availability and response times for all delegated CA publication point<a href="#section-6.2.1-2.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.3.1-2.1">Availability and response times for all delegated CA publication point<a href="#section-6.3.1-2.1" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.2.1-2.2">Manifest publication frequency and consistency<a href="#section-6.2.1-2.2" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.3.1-2.2">Manifest publication frequency and consistency<a href="#section-6.3.1-2.2" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.2.1-2.3">Object validation status and error patterns<a href="#section-6.2.1-2.3" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.3.1-2.3">Object validation status and error patterns<a href="#section-6.3.1-2.3" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.2.1-2.4">Validator impact metrics (fetch attempts, success rates, timing)<a href="#section-6.2.1-2.4" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.3.1-2.4">Validator impact metrics (fetch attempts, success rates, timing)<a href="#section-6.3.1-2.4" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.2.1-2.5">Compliance with operational guidelines and policies<a href="#section-6.2.1-2.5" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.3.1-2.5">Compliance with operational guidelines and policies<a href="#section-6.3.1-2.5" class="pilcrow">¶</a>
 </li>
           </ul>
 </section>
 </div>
 <div id="automated-detection">
-<section id="section-6.2.2">
+<section id="section-6.3.2">
           <h4 id="name-automated-detection">
-<a href="#section-6.2.2" class="section-number selfRef">6.2.2. </a><a href="#name-automated-detection" class="section-name selfRef">Automated Detection</a>
+<a href="#section-6.3.2" class="section-number selfRef">6.3.2. </a><a href="#name-automated-detection" class="section-name selfRef">Automated Detection</a>
           </h4>
-<p id="section-6.2.2-1">Registry operators <span class="bcp14">SHOULD</span> implement automated detection of:<a href="#section-6.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.3.2-1">Registry operators <span class="bcp14">SHOULD</span> implement automated detection of:<a href="#section-6.3.2-1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-6.2.2-2.1">Dead CAs (extended periods of non-functionality)<a href="#section-6.2.2-2.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.3.2-2.1">Dead CAs (extended periods of non-functionality)<a href="#section-6.3.2-2.1" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.2.2-2.2">Flapping CAs (rapid state changes)<a href="#section-6.2.2-2.2" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.3.2-2.2">Flapping CAs (rapid state changes)<a href="#section-6.3.2-2.2" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.2.2-2.3">Performance degradation trends<a href="#section-6.2.2-2.3" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.3.2-2.3">Performance degradation trends<a href="#section-6.3.2-2.3" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.2.2-2.4">Policy violations or operational anomalies<a href="#section-6.2.2-2.4" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.3.2-2.4">Policy violations or operational anomalies<a href="#section-6.3.2-2.4" class="pilcrow">¶</a>
 </li>
           </ul>
-<p id="section-6.2.2-3">Reporting and Communication:<a href="#section-6.2.2-3" class="pilcrow">¶</a></p>
+<p id="section-6.3.2-3">Reporting and Communication:<a href="#section-6.3.2-3" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-6.2.2-4.1">Registry operators <span class="bcp14">SHOULD</span> provide operational dashboards for CA operators to monitor their own performance.<a href="#section-6.2.2-4.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.3.2-4.1">Registry operators <span class="bcp14">SHOULD</span> provide operational dashboards for CA operators to monitor their own performance.<a href="#section-6.3.2-4.1" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.2.2-4.2">Registry operators <span class="bcp14">SHOULD</span> publish aggregate ecosystem health metrics.<a href="#section-6.2.2-4.2" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.3.2-4.2">Registry operators <span class="bcp14">SHOULD</span> publish aggregate ecosystem health metrics.<a href="#section-6.3.2-4.2" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.2.2-4.3">Registry operators <span class="bcp14">MUST</span> maintain communication channels for urgent operational issues.<a href="#section-6.2.2-4.3" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.3.2-4.3">Registry operators <span class="bcp14">MUST</span> maintain communication channels for urgent operational issues.<a href="#section-6.3.2-4.3" class="pilcrow">¶</a>
 </li>
           </ul>
 </section>
@@ -1995,42 +2049,42 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 </section>
 </div>
 <div id="validator-side-monitoring">
-<section id="section-6.3">
+<section id="section-6.4">
         <h3 id="name-validator-side-monitoring">
-<a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-validator-side-monitoring" class="section-name selfRef">Validator-side Monitoring</a>
+<a href="#section-6.4" class="section-number selfRef">6.4. </a><a href="#name-validator-side-monitoring" class="section-name selfRef">Validator-side Monitoring</a>
         </h3>
-<p id="section-6.3-1">RPKI validator operators are encouraged to implement monitoring that
-   can help identify problematic CAs. <span>[<a href="#I-D.fu-sidrops-rpki-repositories-monitoring" class="cite xref">I-D.fu-sidrops-rpki-repositories-monitoring</a>]</span> defines a candidate set of externally-observable repository-health metrics (reachability, availability, content-integrity, and churn ratios) that validator operators <span class="bcp14">MAY</span> adopt as a starting point for the metrics below.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+<p id="section-6.4-1">RPKI validator operators are encouraged to implement monitoring that
+   can help identify problematic CAs, observing the indicators in <a href="#core-health-indicators" class="auto internal xref">Section 6.1</a> from the relying-party vantage point. <span>[<a href="#I-D.fu-sidrops-rpki-repositories-monitoring" class="cite xref">I-D.fu-sidrops-rpki-repositories-monitoring</a>]</span> defines a candidate set of externally-observable repository-health metrics (reachability, availability, content-integrity, and churn ratios) that validator operators <span class="bcp14">MAY</span> adopt as a starting point for the metrics below.<a href="#section-6.4-1" class="pilcrow">¶</a></p>
 <div id="recommended-metrics">
-<section id="section-6.3.1">
+<section id="section-6.4.1">
           <h4 id="name-recommended-metrics">
-<a href="#section-6.3.1" class="section-number selfRef">6.3.1. </a><a href="#name-recommended-metrics" class="section-name selfRef">Recommended Metrics</a>
+<a href="#section-6.4.1" class="section-number selfRef">6.4.1. </a><a href="#name-recommended-metrics" class="section-name selfRef">Recommended Metrics</a>
           </h4>
 <ul class="compact">
-<li class="compact" id="section-6.3.1-1.1">Per-CA fetch success rates and timing<a href="#section-6.3.1-1.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.4.1-1.1">Per-CA fetch success rates and timing<a href="#section-6.4.1-1.1" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.3.1-1.2">Manifest validation patterns and frequency<a href="#section-6.3.1-1.2" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.4.1-1.2">Manifest validation patterns and frequency<a href="#section-6.4.1-1.2" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.3.1-1.3">Repository size and change detection<a href="#section-6.3.1-1.3" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.4.1-1.3">Repository size and change detection<a href="#section-6.4.1-1.3" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.3.1-1.4">Error categorization and frequency analysis<a href="#section-6.3.1-1.4" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.4.1-1.4">Error categorization and frequency analysis<a href="#section-6.4.1-1.4" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.3.1-1.5">Resource consumption per CA<a href="#section-6.3.1-1.5" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.4.1-1.5">Resource consumption per CA<a href="#section-6.4.1-1.5" class="pilcrow">¶</a>
 </li>
           </ul>
 </section>
 </div>
 <div id="community-reporting">
-<section id="section-6.3.2">
+<section id="section-6.4.2">
           <h4 id="name-community-reporting">
-<a href="#section-6.3.2" class="section-number selfRef">6.3.2. </a><a href="#name-community-reporting" class="section-name selfRef">Community Reporting</a>
+<a href="#section-6.4.2" class="section-number selfRef">6.4.2. </a><a href="#name-community-reporting" class="section-name selfRef">Community Reporting</a>
           </h4>
 <ul class="compact">
-<li class="compact" id="section-6.3.2-1.1">Validator operators <span class="bcp14">SHOULD</span> report persistent CA issues to registry operators.<a href="#section-6.3.2-1.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.4.2-1.1">Validator operators <span class="bcp14">SHOULD</span> report persistent CA issues to registry operators.<a href="#section-6.4.2-1.1" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.3.2-1.2">Validator operators <span class="bcp14">MAY</span> implement automated reporting of severe CA performance issues.<a href="#section-6.3.2-1.2" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.4.2-1.2">Validator operators <span class="bcp14">MAY</span> implement automated reporting of severe CA performance issues.<a href="#section-6.4.2-1.2" class="pilcrow">¶</a>
 </li>
-            <li class="compact" id="section-6.3.2-1.3">Registry operators <span class="bcp14">SHOULD</span> provide mechanisms for community feedback on CA operations.<a href="#section-6.3.2-1.3" class="pilcrow">¶</a>
+            <li class="compact" id="section-6.4.2-1.3">Registry operators <span class="bcp14">SHOULD</span> provide mechanisms for community feedback on CA operations.<a href="#section-6.4.2-1.3" class="pilcrow">¶</a>
 </li>
           </ul>
 </section>
@@ -2221,7 +2275,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
           <h4 id="name-monitoring-infrastructure">
 <a href="#section-8.1.1" class="section-number selfRef">8.1.1. </a><a href="#name-monitoring-infrastructure" class="section-name selfRef">Monitoring Infrastructure</a>
           </h4>
-<p id="section-8.1.1-1">Registry operators <span class="bcp14">MUST</span> implement the monitoring capabilities described in <a href="#registry-operator-monitoring" class="auto internal xref">Section 6.2</a>, and <span class="bcp14">MUST</span> additionally establish clear Service Level Agreements (SLAs) and associated enforcement procedures for delegated CAs.<a href="#section-8.1.1-1" class="pilcrow">¶</a></p>
+<p id="section-8.1.1-1">Registry operators <span class="bcp14">MUST</span> implement the monitoring capabilities described in <a href="#registry-operator-monitoring" class="auto internal xref">Section 6.3</a>, and <span class="bcp14">MUST</span> additionally establish clear Service Level Agreements (SLAs) and associated enforcement procedures for delegated CAs.<a href="#section-8.1.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="enforcement-escalation">
@@ -2229,12 +2283,20 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
           <h4 id="name-enforcement-escalation">
 <a href="#section-8.1.2" class="section-number selfRef">8.1.2. </a><a href="#name-enforcement-escalation" class="section-name selfRef">Enforcement Escalation</a>
           </h4>
-<p id="section-8.1.2-1">Registry operators <span class="bcp14">SHOULD</span> implement progressive enforcement:
-   1. Automated monitoring alerts and initial operator notification
-   2. Formal operator notification within 24-48 hours of issue detection
-   3. Public visibility of persistent issues within one week
-   4. Revocation procedures for issues persisting longer than 60-90 days (see <a href="#dead-ca-management" class="auto internal xref">Section 5.2</a>)<a href="#section-8.1.2-1" class="pilcrow">¶</a></p>
-<p id="section-8.1.2-2">The specific timeframes <span class="bcp14">MAY</span> be adjusted based on the severity of the operational issue and its impact on the RPKI ecosystem.<a href="#section-8.1.2-2" class="pilcrow">¶</a></p>
+<p id="section-8.1.2-1">Registry operators <span class="bcp14">SHOULD</span> implement progressive enforcement:<a href="#section-8.1.2-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-8.1.2-2">
+<li id="section-8.1.2-2.1">Automated monitoring alerts and initial operator notification<a href="#section-8.1.2-2.1" class="pilcrow">¶</a>
+</li>
+            <li id="section-8.1.2-2.2">Formal operator notification within 24-48 hours of issue detection<a href="#section-8.1.2-2.2" class="pilcrow">¶</a>
+</li>
+            <li id="section-8.1.2-2.3">An observation period allowing the operator to respond and remediate before further escalation<a href="#section-8.1.2-2.3" class="pilcrow">¶</a>
+</li>
+            <li id="section-8.1.2-2.4">Public visibility of persistent issues within one week<a href="#section-8.1.2-2.4" class="pilcrow">¶</a>
+</li>
+            <li id="section-8.1.2-2.5">Revocation, as described in <a href="#dead-ca-management" class="auto internal xref">Section 5.2</a>, once no current manifest and CRL have been retrieved and validated for more than 60-90 days, counted from the last successful retrieval and validation<a href="#section-8.1.2-2.5" class="pilcrow">¶</a>
+</li>
+          </ol>
+<p id="section-8.1.2-3">The specific timeframes <span class="bcp14">MAY</span> be adjusted based on the severity of the operational issue and its impact on the RPKI ecosystem.<a href="#section-8.1.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="documentation-and-communication">
@@ -2424,6 +2486,10 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 </li>
         <li class="compact" id="section-11-5.3">Community reporting mechanisms <span class="bcp14">MUST</span> prevent abuse while encouraging legitimate feedback.<a href="#section-11-5.3" class="pilcrow">¶</a>
 </li>
+        <li class="compact" id="section-11-5.4">The health indicators in <a href="#core-health-indicators" class="auto internal xref">Section 6.1</a> are, by design, externally observable, which also makes them externally influenceable: an adversary able to selectively degrade a specific validator's or vantage point's connectivity to a legitimate CA's repository could manufacture a false flapping or dead-CA signal. Registry operators <span class="bcp14">SHOULD</span> corroborate signals from multiple independent vantage points before acting on them, particularly before revocation.<a href="#section-11-5.4" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-11-5.5">Fronting a publication point with a CDN (see <a href="#availability-and-reliability-standards" class="auto internal xref">Section 4.1</a>) places a third party between the CA and relying parties. The CDN cannot alter signed RPKI objects undetected, but RRDP notification files are unsigned, so a misconfigured or compromised CDN can serve stale or incomplete repository state, delaying the visibility of revocations and new objects until the affected manifests and CRLs pass their next update times. The CDN also observes relying-party fetch patterns and timing. CA operators using a CDN <span class="bcp14">SHOULD</span> keep the cache lifetime of RRDP notification files short relative to their manifest update interval, and <span class="bcp14">SHOULD</span> treat the CDN operator's request logs as a disclosure of relying-party information when choosing a provider.<a href="#section-11-5.5" class="pilcrow">¶</a>
+</li>
       </ul>
 <p id="section-11-6">Privacy Considerations<a href="#section-11-6" class="pilcrow">¶</a></p>
 <ul class="compact">
@@ -2441,6 +2507,8 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
         <li class="compact" id="section-11-9.2">Incident response procedures <span class="bcp14">MUST</span> account for potential security implications.<a href="#section-11-9.2" class="pilcrow">¶</a>
 </li>
         <li class="compact" id="section-11-9.3">Regular security reviews <span class="bcp14">SHOULD</span> be conducted for operational systems and procedures.<a href="#section-11-9.3" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-11-9.4">Allowing smaller operators to forgo redundant, geographically diverse infrastructure (see <a href="#availability-and-reliability-standards" class="auto internal xref">Section 4.1</a>) expands the population of delegated CAs that are individually single points of failure. This is a deliberate trade-off between operational flexibility and ecosystem-wide resilience; registry operators <span class="bcp14">SHOULD</span> weigh it when setting their own infrastructure expectations.<a href="#section-11-9.4" class="pilcrow">¶</a>
 </li>
       </ul>
 </section>
@@ -2467,7 +2535,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 <dl class="references">
 <dt id="APNIC-PROP166">[APNIC-PROP166]</dt>
       <dd>
-<span class="refAuthor">APNIC</span>, <span class="refTitle">"prop-166: Revocation of Persistently Non-functional RPKI Certification Authorities"</span>, <time datetime="2025" class="refDate">2025</time>, <span>&lt;<a href="https://www.apnic.net/community/policy/proposals/prop-166/">https://www.apnic.net/community/policy/proposals/prop-166/</a>&gt;</span>. </dd>
+<span class="refAuthor">APNIC</span>, <span class="refTitle">"prop-166: Revocation of Persistently Non-functional RPKI Certification Authorities"</span>, <span class="refContent">Reached consensus at APNIC 60 (11 September 2025); Executive Council endorsed 4 December 2025; technical implementation complete as of 11 February 2026, pending CPS/RPKI ToC documentation updates</span>, <time datetime="2025" class="refDate">2025</time>, <span>&lt;<a href="https://www.apnic.net/community/policy/proposals/prop-166/">https://www.apnic.net/community/policy/proposals/prop-166/</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="CURE-NDSS24">[CURE-NDSS24]</dt>
       <dd>
@@ -2483,7 +2551,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 <dd class="break"></dd>
 <dt id="I-D.ietf-sidrops-publication-server-bcp">[I-D.ietf-sidrops-publication-server-bcp]</dt>
       <dd>
-<span class="refAuthor">Bruijnzeels, T.</span>, <span class="refAuthor">de Kock, T.</span>, <span class="refAuthor">Hill, F.</span>, <span class="refAuthor">Harrison, T.</span>, and <span class="refAuthor">J. Snijders</span>, <span class="refTitle">"Best Practices for Operating Resource Public Key Infrastructure (RPKI) Publication Services"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-sidrops-publication-server-bcp-10</span>, <time datetime="2026-08-27" class="refDate">27 August 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-publication-server-bcp-10">https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-publication-server-bcp-10</a>&gt;</span>. </dd>
+<span class="refAuthor">Bruijnzeels, T.</span>, <span class="refAuthor">de Kock, T.</span>, <span class="refAuthor">Hill, F.</span>, <span class="refAuthor">Harrison, T.</span>, and <span class="refAuthor">J. Snijders</span>, <span class="refTitle">"Best Practices for Operating Resource Public Key Infrastructure (RPKI) Publication Services"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-sidrops-publication-server-bcp-13</span>, <time datetime="2026-12-04" class="refDate">4 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-publication-server-bcp-13">https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-publication-server-bcp-13</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-sidrops-rpki-ccr">[I-D.ietf-sidrops-rpki-ccr]</dt>
       <dd>
@@ -2543,7 +2611,7 @@ and made available to relying parties <span>[<a href="#RFC8181" class="cite xref
 <dd class="break"></dd>
 <dt id="RIPE-2025-02">[RIPE-2025-02]</dt>
       <dd>
-<span class="refAuthor">RIPE NCC</span>, <span class="refTitle">"2025-02: Revocation of Persistently Non-functional Delegated RPKI CAs"</span>, <time datetime="2025" class="refDate">2025</time>, <span>&lt;<a href="https://www.ripe.net/community/policies/proposals/2025-02/">https://www.ripe.net/community/policies/proposals/2025-02/</a>&gt;</span>. </dd>
+<span class="refAuthor">RIPE NCC</span>, <span class="refTitle">"2025-02: Revocation of Persistently Non-functional Delegated RPKI CAs"</span>, <span class="refContent">Accepted 15 October 2025; published as RIPE Document ripe-847</span>, <time datetime="2025" class="refDate">2025</time>, <span>&lt;<a href="https://www.ripe.net/community/policies/proposals/2025-02/">https://www.ripe.net/community/policies/proposals/2025-02/</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RP-CURE">[RP-CURE]</dt>
     <dd>

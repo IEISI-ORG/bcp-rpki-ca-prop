@@ -44,6 +44,8 @@ While RPKI delegation provides operational flexibility and autonomy for resource
 
 This document establishes operational guidelines for both delegated CA operators and registry operators managing such delegations. The guidelines address common operational issues including CA availability problems, publication inconsistencies, and lifecycle management challenges.
 
+This document is complementary to [@I-D.ietf-sidrops-publication-server-bcp], which addresses the operation of RFC 8181 publication engines and their RRDP and rsync repositories. This document instead addresses the lifecycle management of delegated CAs and the oversight responsibilities of registry operators; where the two overlap on publication-engine mechanics, this document defers to that one.
+
 The recommendations in this document are based on operational experience from RPKI deployments worldwide and analysis of problematic CA behaviors observed in production systems.
 
 Readers unfamiliar with RPKI repository mechanics may wish to consult [@RFC6481] and [@RFC6489] for repository content structure, directory naming, and key rollover requirements, and [@RFC8182] for the RPKI Repository Delta Protocol (RRDP), an efficient alternative to rsync [@RFC5781] supporting caching and CDN deployment. [@CURE-NDSS24] provides statistical and security analysis of RPKI validator performance, with accompanying code at [@RP-CURE].
@@ -112,14 +114,14 @@ Inconsistent Policies: Conflicting or rapidly changing ROA/ASPA publications tha
 
 ##  Availability and Reliability Standards
 
-Delegated CA operators **MUST** implement robust infrastructure to ensure reliable service delivery. [@I-D.ietf-sidrops-publication-server-bcp] establishes that the publication engine itself **MUST** be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.
+A delegated CA's objects are usable only while relying parties can fetch them. Sections 3.2 and 5.4 of [@I-D.ietf-sidrops-publication-server-bcp] call for both the CA-facing publication engine and the public-facing repository to be highly available; the targets below give CA operators concrete, registry-adjustable numbers to plan against.
 
 ### Availability Requirements
 
    - CA operators **SHOULD** maintain high availability (for example, greater than 99.5%) for all publication points over any 30-day period; specific availability targets and their enforcement are a registry-operator policy decision.
-   - CA operators **MUST** implement redundant publication infrastructure with automatic failover capabilities.
-   - CA operators **MUST** provide multiple publication endpoints with geographic diversity to minimize single points of failure.
-   - CA operators **MUST** implement comprehensive monitoring with automated alerting for all critical infrastructure components.
+   - CA operators **SHOULD** implement redundant publication infrastructure with automatic failover capabilities; the appropriate degree of redundancy depends on operator scale and is a registry-operator policy decision rather than a global mandate.
+   - CA operators **SHOULD** provide multiple publication endpoints with geographic diversity to minimize single points of failure, where operator scale and resources make this practical.
+   - CA operators **MUST** monitor every publication point they operate, over both rsync and RRDP, and **MUST** raise an automated alert when any of them fails; (#ca-operator-self-monitoring) specifies the metrics and alert conditions.
 
 ### Infrastructure Requirements
 
@@ -141,7 +143,7 @@ Delegated CA operators **MUST** follow disciplined publication practices to mini
 
 ### Publication Practices
 
-   - CA operators **MUST** implement atomic publication updates to prevent temporary inconsistencies between manifests and published objects, consistent with the RRDP publication ordering required by [@I-D.ietf-sidrops-publication-server-bcp].
+   - CA operators **MUST** submit each set of related changes (for example, new objects together with the manifest and CRL that list them) in a single multi-element query to the publication server [@RFC8181], as described in Section 3.4 of [@I-D.ietf-sidrops-publication-server-bcp], to prevent temporary inconsistencies between manifests and published objects. Making those changes visible to relying parties in a consistent order is the publication service's responsibility (Section 5.9.1 of [@I-D.ietf-sidrops-publication-server-bcp]).
    - CA operators **MUST** maintain consistent object naming and URI structure throughout the CA's operational lifetime.
    - CA operators **SHOULD NOT** publish manifest updates more frequently than every 30 minutes without operational justification. This governs how often a CA regenerates its manifest, distinct from the publication-engine resynchronization and RRDP delta-production limits in [@I-D.ietf-sidrops-publication-server-bcp].
    - CA operators **SHOULD** batch certificate operations to minimize publication frequency while maintaining security.
@@ -156,6 +158,7 @@ Delegated CA operators **MUST** ensure the integrity and consistency of all publ
    - CA operators **MUST** implement automated testing of published repositories using standard RPKI validator software.
    - CA operators **MUST** maintain audit logs of all certificate operations; retention **SHOULD** be at least two years, subject to any longer period set by registry or jurisdictional requirements.
    - CA operators **MUST** synchronize time (NTP) across all infrastructure components; stratum 2 or better accuracy is **RECOMMENDED**.
+   - CA operators using GPS-derived time sources **SHOULD** keep receiver hardware and firmware current to correctly handle the GPS week-number rollover, which recurs approximately every 19.6 years (a 1024-week cycle) and can cause outdated receivers to report an incorrect date.
 
 ### Operational Consistency
 
@@ -189,8 +192,13 @@ CA Operator Anti-Flapping Measures:
 Registry Operator Flapping Detection:
 
    - Registry operators **SHOULD** implement automated flapping detection algorithms monitoring CA state changes over time.
-   - Registry operators **SHOULD** apply progressive operational restrictions for CAs exhibiting flapping behavior.
-   - Registry operators **SHOULD** require stabilization periods before allowing re-delegation after revocation due to flapping.
+   - Registry operators **SHOULD** apply progressive operational restrictions to a CA whose flapping persists after steps 1 to 3 of (#enforcement-escalation). Each restriction is subject to the registry's published policy and to the services the registry offers, and each is applied only if the previous one has not stopped the flapping:
+
+     1. Listing the CA's status in the registry's public operational reporting, as in step 4 of (#enforcement-escalation).
+     2. Offering to move the resource holder to the registry's hosted CA service. The resource holder may decline.
+     3. Requiring, as a condition of continued certification, that the CA publish through the registry's publication service [@RFC8181]. The CA keeps its keys and its own issuance; only the repository moves. Section 5.4 of [@I-D.ietf-sidrops-publication-server-bcp] recommends this arrangement for small repositories that serve a single CA.
+
+   - Registry operators **SHOULD** require a period of stable operation before lifting restrictions applied under the previous item. Flapping alone is not grounds for revocation: a flapping CA still makes a current manifest and CRL available at intervals, so it does not meet the revocation condition in (#dead-ca-management).
 
 ## Dead CA Management
 
@@ -199,7 +207,8 @@ Persistently non-functional CAs create significant waste in the RPKI ecosystem a
 ### Detection Criteria
 
 A CA **SHOULD** be considered persistently non-functional if:
-   - Valid manifest and CRL cannot be retrieved for more than 60 days (equivalent to an Update Freshness value, as defined in [@I-D.fu-sidrops-rpki-repositories-monitoring], exceeding this threshold)
+
+   - No current manifest and CRL could be retrieved and validated for more than 60 days, counted from the last successful retrieval and validation. This measures how long no valid, current manifest and CRL have been available. It differs from the Update Freshness metric of [@I-D.fu-sidrops-rpki-repositories-monitoring], which measures time since the last observed repository update and does not consider whether the published manifest and CRL are valid.
    - Multiple publication points are consistently unreachable
    - Published objects consistently fail validation
    - No response to operational communications for extended periods
@@ -208,12 +217,12 @@ A CA **SHOULD** be considered persistently non-functional if:
 
    - Registry operators **MUST** implement automated monitoring to detect persistently non-functional CAs.
    - Registry operators **MUST** make reasonable efforts to contact CA operators before taking revocation actions.
-   - Registry operators **SHOULD** revoke delegations for CAs that remain non-functional for more than 60-90 days after initial contact attempts; adopted regional practice varies within this range, for example 60 days under [@APNIC-PROP166] and 90 days under [@RIPE-2025-02].
+   - Registry operators **SHOULD** revoke the delegation of a CA whose current manifest and CRL could not be retrieved and validated for more than 60-90 days. The period is counted from the last time a current manifest and CRL were retrieved and validated, not from the first contact attempt, so the contact required above takes place within it. Adopted regional practice varies within this range: two months under [@APNIC-PROP166], which APNIC applies as 60 days, and three months under [@RIPE-2025-02], which the RIPE NCC's impact analysis applies as 90 days.
    - Registry operators **MUST** provide clear communication about revocation policies and procedures to CA operators.
 
 ## Performance Issues
 
-CA operators **MUST** ensure their infrastructure provides adequate performance for the global validator ecosystem. [@I-D.ietf-sidrops-publication-server-bcp] requires the publication engine to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.
+A slow publication point delays every relying party that fetches from it, and timeouts can cause relying parties to fall back to stale cached data. [@I-D.ietf-sidrops-publication-server-bcp] calls for the publication service to be highly available and monitored but does not set specific numeric targets; the following give registry operators a concrete baseline to adopt or adjust.
 
 ### Performance Standards
 
@@ -224,21 +233,35 @@ CA operators **MUST** ensure their infrastructure provides adequate performance 
 
 ### Monitoring and Remediation
 
-   - CA operators **MUST** monitor response times and error rates continuously; round-trip tracking of expected versus observed re-issued objects, as described in [@I-D.ietf-sidrops-publication-server-bcp], is a **RECOMMENDED** technique.
+   - CA operators **MUST** measure the response time and error rate of each publication point at least once per hour, the refresh interval commonly used by relying parties, and **SHOULD** measure at least every 15 minutes so that flapping shorter than one hour (see (#flapping-ca-detection-and-mitigation)) is detectable.
+
+   - CA operators **SHOULD** also measure publication latency, the time from submitting an object to its appearance in the public repository, by tracking the expected and observed appearance of re-issued objects as described in Section 3.2 of [@I-D.ietf-sidrops-publication-server-bcp].
 
    - CA operators **SHOULD** implement automated alerting for performance degradation.
 
-   - CA operators **MUST** have procedures for rapid response to performance issues.
+   - CA operators **MUST** maintain a documented procedure for responding to performance alerts that names an on-call contact and a target time to begin remediation. A target of one hour is **RECOMMENDED**, matching the hot-standby takeover time in (#availability-and-reliability-standards).
 
 # Monitoring and Alerting Framework
 
+## Core Health Indicators
+
+The monitoring guidance in this section is built around a common set of externally-observable health indicators, consistent with metrics formalized in documents such as [@I-D.fu-sidrops-rpki-repositories-monitoring]:
+
+   - Publication point reachability and response time
+   - Manifest freshness relative to its validity window
+   - Frequency and duration of unreachable states, and repeated transitions between reachable and unreachable states (see (#flapping-ca-detection-and-mitigation))
+   - Object and manifest consistency: referenced objects present, hashes valid, no orphaned or missing objects
+   - Validator-side fetch failures and the resource impact they impose on relying parties
+
+CA operators, registry operators, and validator operators each observe these indicators from a different vantage point. The following subsections specify what each **MUST** or **SHOULD** monitor and act on.
+
 ## CA Operator Self-Monitoring
 
-Delegated CA operators **MUST** implement comprehensive monitoring of their infrastructure and operations.
+Delegated CA operators **MUST** implement comprehensive monitoring of their infrastructure and operations, covering the indicators in (#core-health-indicators) from the CA's own vantage point.
 
 ### Required Monitoring Metrics
 
-   - Publication point availability and response time from multiple geographic locations, per the monitoring guidance in [@I-D.ietf-sidrops-publication-server-bcp]
+   - Publication point availability and response time from multiple geographic locations, including from outside the operator's own network, for example with a canary relying party as described in Section 5.3 of [@I-D.ietf-sidrops-publication-server-bcp]
    - Manifest freshness and validity period remaining
    - Object count and repository size trends over time
    - Certificate expiration schedules and renewal status
@@ -263,7 +286,7 @@ Monitoring Infrastructure:
 
 ## Registry Operator Monitoring
 
-   Registry operators **MUST** implement monitoring systems to oversee all delegated CAs under their authority.
+   Registry operators **MUST** implement monitoring systems to oversee all delegated CAs under their authority, covering the indicators in (#core-health-indicators) aggregated across the delegated CA population.
 
 ### Monitoring Scope
 
@@ -293,7 +316,7 @@ Reporting and Communication:
 ## Validator-side Monitoring
 
    RPKI validator operators are encouraged to implement monitoring that
-   can help identify problematic CAs. [@I-D.fu-sidrops-rpki-repositories-monitoring] defines a candidate set of externally-observable repository-health metrics (reachability, availability, content-integrity, and churn ratios) that validator operators **MAY** adopt as a starting point for the metrics below.
+   can help identify problematic CAs, observing the indicators in (#core-health-indicators) from the relying-party vantage point. [@I-D.fu-sidrops-rpki-repositories-monitoring] defines a candidate set of externally-observable repository-health metrics (reachability, availability, content-integrity, and churn ratios) that validator operators **MAY** adopt as a starting point for the metrics below.
 
 ### Recommended Metrics
 
@@ -399,10 +422,12 @@ Registry operators **MUST** implement the monitoring capabilities described in (
 ### Enforcement Escalation
 
 Registry operators **SHOULD** implement progressive enforcement:
+
    1. Automated monitoring alerts and initial operator notification
    2. Formal operator notification within 24-48 hours of issue detection
-   3. Public visibility of persistent issues within one week
-   4. Revocation procedures for issues persisting longer than 60-90 days (see (#dead-ca-management))
+   3. An observation period allowing the operator to respond and remediate before further escalation
+   4. Public visibility of persistent issues within one week
+   5. Revocation, as described in (#dead-ca-management), once no current manifest and CRL have been retrieved and validated for more than 60-90 days, counted from the last successful retrieval and validation
 
 The specific timeframes **MAY** be adjusted based on the severity of the operational issue and its impact on the RPKI ecosystem.
 
@@ -504,6 +529,8 @@ Ecosystem Security
    - Revocation procedures **MUST NOT** be exploitable for denial of service attacks.
    - Monitoring systems **MUST** be protected against false reporting or manipulation.
    - Community reporting mechanisms **MUST** prevent abuse while encouraging legitimate feedback.
+   - The health indicators in (#core-health-indicators) are, by design, externally observable, which also makes them externally influenceable: an adversary able to selectively degrade a specific validator's or vantage point's connectivity to a legitimate CA's repository could manufacture a false flapping or dead-CA signal. Registry operators **SHOULD** corroborate signals from multiple independent vantage points before acting on them, particularly before revocation.
+   - Fronting a publication point with a CDN (see (#availability-and-reliability-standards)) places a third party between the CA and relying parties. The CDN cannot alter signed RPKI objects undetected, but RRDP notification files are unsigned, so a misconfigured or compromised CDN can serve stale or incomplete repository state, delaying the visibility of revocations and new objects until the affected manifests and CRLs pass their next update times. The CDN also observes relying-party fetch patterns and timing. CA operators using a CDN **SHOULD** keep the cache lifetime of RRDP notification files short relative to their manifest update interval, and **SHOULD** treat the CDN operator's request logs as a disclosure of relying-party information when choosing a provider.
 
 Privacy Considerations
 
@@ -516,6 +543,7 @@ Risk Management
    - Organizations **MUST** balance operational requirements with security controls.
    - Incident response procedures **MUST** account for potential security implications.
    - Regular security reviews **SHOULD** be conducted for operational systems and procedures.
+   - Allowing smaller operators to forgo redundant, geographically diverse infrastructure (see (#availability-and-reliability-standards)) expands the population of delegated CAs that are individually single points of failure. This is a deliberate trade-off between operational flexibility and ecosystem-wide resilience; registry operators **SHOULD** weigh it when setting their own infrastructure expectations.
 
 {backmatter}
 
@@ -527,6 +555,7 @@ Risk Management
         </author>
         <date year='2025'/>
     </front>
+    <refcontent>Reached consensus at APNIC 60 (11 September 2025); Executive Council endorsed 4 December 2025; technical implementation complete as of 11 February 2026, pending CPS/RPKI ToC documentation updates</refcontent>
 </reference>
 
 <reference anchor='RIPE-2025-02' target='https://www.ripe.net/community/policies/proposals/2025-02/'>
@@ -537,6 +566,7 @@ Risk Management
         </author>
         <date year='2025'/>
     </front>
+    <refcontent>Accepted 15 October 2025; published as RIPE Document ripe-847</refcontent>
 </reference>
 
 <reference anchor='DEAD-CA' target='https://console.rpki-client.org/nonfunc.html'>

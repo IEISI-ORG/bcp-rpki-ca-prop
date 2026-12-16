@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Tools
         run: |
@@ -84,7 +84,7 @@ jobs:
           xml2rfc --strict ${{ steps.draft.outputs.stem }}.xml
 
       - name: Safekeeping in artefacts (if we make it this far)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ietf-draft-outputs
           path: |
@@ -129,7 +129,10 @@ jobs:
         run: echo "${{ steps.submitcheck.outputs.current }}" > .ietf-submission-state
 
       - name: Commit those files
-        uses: stefanzweifel/git-auto-commit-action@v6
+        # Pull request runs check out a detached, shallow merge commit with no
+        # branch to push to, so only commit regenerated files on a push.
+        if: github.event_name == 'push'
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: Automated update of xml/txt/html versions
 
